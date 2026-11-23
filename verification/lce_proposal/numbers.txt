@@ -1,0 +1,21 @@
+instrument               a [m^2] |    LCE dL   LCE ASD |     VZ dL    VZ ASD |  BLOCK dL BLOCK ASD |    noise  LCE margin
+LIGO L1 (4 km)          1.21e-02 |  5.88e-31  7.60e-37 |  7.17e-17  9.26e-23 |  9.26e-12  1.20e-17 |  5.0e-24  10^12.8   [O3 at 100 Hz (LIGO-T2000012); ETM beam radius (arXiv:1411.4547)]
+GEO600                  1.96e-03 |  2.19e-31  7.30e-37 |  2.78e-17  9.26e-23 |  1.33e-12  4.45e-18 |  2.0e-22  10^14.4   [UNVERIFIED order-of-magnitude inputs]
+Holometer (39 m)        5.03e-05 |  8.90e-32  1.16e-36 |  7.09e-18  9.26e-23 |  1.38e-13  1.81e-18 |  1.2e-22  10^14.0   [limit PSD < 0.25 t_p, 1-2 MHz (arXiv:1512.01216); beam radius UNVERIFIED]
+GQuEST (5 m, design)    2.83e-05 |  1.52e-32  5.55e-37 |  2.54e-18  9.26e-23 |  8.45e-15  3.09e-19 |  5.8e-23  10^14.0   [design: alpha=1 peak signal 2.9e-22 m/rtHz at 15.6 MHz (arXiv:2404.07524)]
+
+VZ strain ASD under A6 is sqrt(2 lp/(4 pi c)) = sqrt(tp/(2 pi)) = 9.26e-23 /sqrtHz for every L
+
+Fresnel-limited probes (a = lambda*L): dL = lp*sqrt(L/lambda); crossover lambda_c = (lp^2 L)^(1/3)
+  L = 1 m            lambda_c =  6.39e-24 m   (photon energy  1.94e+17 eV)
+  L = 1 AU           lambda_c =  3.39e-20 m   (photon energy  3.65e+13 eV)
+  L = 10 kpc         lambda_c =  4.32e-17 m   (photon energy  2.87e+10 eV)
+  L = 1 Gpc          lambda_c =  2.01e-15 m   (photon energy  6.18e+08 eV)
+  L = Hubble radius  lambda_c =  3.30e-15 m   (photon energy  3.76e+08 eV)
+  1 Gpc, optical 500 nm : dL =  1.27e-19 m, phase 2pi dL/lambda =  1.60e-12 rad, time jitter  4.2e-28 s, tilt ~ lp/lambda =  3.2e-29 rad
+  1 Gpc, 1 keV X-ray    : dL =  2.55e-18 m, phase 2pi dL/lambda =  1.29e-08 rad, time jitter  8.5e-27 s, tilt ~ lp/lambda =  1.3e-26 rad
+  1 Gpc, 1 GeV          : dL =  2.55e-15 m, phase 2pi dL/lambda =  1.29e+01 rad, time jitter  8.5e-24 s, tilt ~ lp/lambda =  1.3e-20 rad
+  1 Gpc, 1 TeV          : dL =  8.06e-14 m, phase 2pi dL/lambda =  4.09e+05 rad, time jitter  2.7e-22 s, tilt ~ lp/lambda =  1.3e-17 rad
+
+Two-level cell with Var(-ln rho) = S: p = 0.137324, modular gap ln((1-p)/p) = 1.8377, entropy per cell s0 = 0.4001 nat
+  -> cell area 4 lp^2 s0 = 1.600 lp^2
