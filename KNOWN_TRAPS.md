@@ -276,3 +276,15 @@ Escape: verify EVERY name via `python tools/premise_index.py query <name>`
   plus `clear_value` on the coordinate abbreviations fixed it (standalone compile ~3.5 min).
 - Unoriented angle equality → polynomial: use cos equality plus ⟨u,u⟩⟨v,v⟩ = ⟨u,v⟩² + cr²·Gram and a sign hypothesis
   on the cross products (`angle_poly` in `bench/solved_imo/imo_2026_p2.txt`); no `oangle` needed.
+
+## 2026-11-23 (Gupta CCC paper audit, `verification/gupta_ccc/GuptaCCC.lean`)
+- `convert h using 1` against a `HasDerivAt` goal can open instance-mismatch goals
+  (`instAddCommGroup = normedCommRing...`). Use `h.congr_deriv (by ...)` instead: the function side matches by defeq
+  (`(fun x => H x + α) ^ 2` vs `fun s => (H s + α) ^ 2`).
+- With `es : √u ^ 2 = u`, `rw [← es]` also rewrites the `u` inside `√u` and `√(1+u)`. Rewrite the other way, e.g.
+  `e4 : √u ^ 4 = u ^ 2` then `rw [← e4]`, or prove `(√t^3)^2 = (√t^2)^3` by `ring` first and then rewrite `et`.
+- `field_simp` needs the nonzero fact in the exact syntactic orientation it meets: `ra + x ≠ 0`, not `0 < x + ra`.
+- `positivity` cannot prove `(x + ra) ^ 3 ≠ 0` from a hypothesis `0 < x + ra` (it ignores hypotheses):
+  use `pow_ne_zero 3 (by linarith)`.
+- Numeric log bounds without series: `Real.log_le_sub_one_of_pos` / `Real.one_sub_inv_le_log_of_pos` applied to
+  `y = x / 2^k`, plus `Real.log_two_gt_d9` / `Real.log_two_lt_d9`; keep about 1e-4 slack in the rational sqrt bounds or `nlinarith` fails.
