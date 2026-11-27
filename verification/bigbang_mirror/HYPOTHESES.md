@@ -1,7 +1,7 @@
 # The big bang as the mirror image of black-hole state counting: hypotheses and tests
 
 2026-11-27. Status: **a set of tested hypotheses, mostly re-deriving known results; no new explanation of the big bang.**
-Kernel checks: `BigBang.lean` (28 theorems, PASS, clean axioms, no `sorry`). Numerics: `bb_numbers.py` / `bb_numbers.txt`.
+Kernel checks: `BigBang.lean` (28 theorems) and `Beginning.lean` (5 theorems), PASS, clean axioms, no `sorry`. Numerics: `bb_numbers.py` / `bb_numbers.txt`.
 Literature: checked against arXiv TeX sources unless marked.
 
 **Starting point.** Chandrasekaran (arXiv:2611.34924) counts the states inside a *marginally trapped* surface
@@ -43,8 +43,9 @@ I have not found this stated in the sources read, but it is a one-line computati
 The paper's Eq. (5.21c), clock ≥ (1−ε)·√(A/4π), is derived in vacuum. In FRW with matter, for the cone from t = 0
 capped at ϱ = εϱ_S and normalised at the cap as in its Eq. (3.27), the clock is
 u* = t·ε^{−p}(1−ε^{1+p}) / ((1−p)(1+p)), and u* ≥ (1−ε)ϱ_S holds for all 0 ≤ p < 1 (`clock_bound_frw`, via the
-weighted AM–GM inequality `clock_amgm`). The general reason is that matter obeying the null energy condition only
-adds focusing; that general statement is an argument, not kernel-checked.
+weighted AM–GM inequality `clock_amgm`). The general statement is now kernel-checked too (`Beginning.clock_bound_nec`): whenever the area radius is
+concave along the cone, which Raychaudhuri guarantees for any matter obeying the null energy condition, the clock
+normalised at the cap is at least the growth of the area radius.
 
 ## H3′. Correction of my earlier claim — false as argued
 Last turn I said the clock "can read at most the age of the universe", giving at most exp(4πt²/t_p²) states.
@@ -114,6 +115,23 @@ The counting bounds how many states exist; it does not pick the smooth one. A st
 After the Planck time the room exceeds the content by 10¹⁷ and more (H5), so clumped, black-hole-rich states were
 available and were not realised. Penrose's question (the 10^{10^{123}} estimate; not re-read, cited from memory)
 stands untouched.
+
+## The universe had a beginning: kernel-checked (added 2026-11-27, `Beginning.lean`)
+The anti-trapped surfaces of H1 are what the singularity theorems feed on. In FRW the conclusions can be proved outright:
+1. **Decelerating expansion** (`decelerating_universe_has_beginning`). If the scale factor is positive and growing now,
+   and its growth rate was never smaller in the past, then it vanishes at a finite past time, no more than one Hubble
+   time a/ȧ ago. For H₀ = 67.4 km/s/Mpc that bound is 14.5 billion years.
+   Caveat: the hypothesis fails in the real universe during inflation and today (dark energy accelerates the expansion),
+   so this theorem alone does not apply to it.
+2. **No energy condition** (`expanding_universe_past_incomplete`, `bgv_average`). If H ≥ H₀ > 0 throughout the past,
+   a light ray traced backwards has affine length at most a(t₀)/H₀, however far back one goes. More generally
+   ∫H dλ = a(t₀) − a(t) < a(t₀), so any positive average expansion rate gives a finite length. This is the
+   Borde–Guth–Vilenkin argument in its FRW form (cited from memory: Phys. Rev. Lett. 90 (2003) 151301; not re-read).
+3. **Inflation does not remove the beginning** (`de_sitter_past_incomplete`). For a = e^{Ht} the scale factor never
+   reaches zero, yet the affine length back to t = −∞ is below e^{Ht₀}/H.
+
+These are known theorems; the contribution here is only that the kernel has checked them. "Beginning" means the
+classical description cannot be extended further back along light rays. It does not say what happens there.
 
 ## What this adds up to
 - The mirror of a black hole is the Hubble sphere of an expanding universe: same marginal condition, same area law,
