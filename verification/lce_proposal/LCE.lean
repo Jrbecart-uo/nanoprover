@@ -202,6 +202,62 @@ theorem h6_boost_uncertainty (l a dA dγ : ℝ) (hl : 0 < l) (ha : 0 < a)
   have : 4 * l ^ 2 * π ≤ 4 * l ^ 2 * (dγ * sqrt (a / (4 * l ^ 2))) := by nlinarith [hunc]
   exact le_of_mul_le_mul_left this (by positivity)
 
+/-! ### T11. Transverse correlations of the null energy on a null plane (model test of H6)
+CFT stress-tensor two-point function: `⟨T_μν(x) T_ρσ(0)⟩ = C_T x^{-2d} [½(I_μρ I_νσ + I_μσ I_νρ) − η_μν η_ρσ/d]`,
+`I_μν = η_μν − 2 x_μ x_ν/x²`. Contracting all four indices with a vector `k` gives
+`(k·I·k)² − (k·k)²/d` with `k·I·k = k·k − 2(k·x)²/x²`. For null `k` this is `4 (k·x)⁴/x⁴`, and it
+vanishes when `k·x = 0`. Two points of one null plane on different generators have separation
+`x = c·k + y` with `y` transverse: then `k·x = 0` and `x² = y² ≠ 0` (`null_plane_sep`).
+So `⟨T_kk T_kk⟩ = 0` between different generators: the correlator is a pure contact term. -/
+theorem tt_null (kk kx xx d : ℝ) (hk : kk = 0) (hxx : xx ≠ 0) :
+    (kk - 2 * kx ^ 2 / xx) ^ 2 - kk ^ 2 / d = 4 * kx ^ 4 / xx ^ 2 := by
+  rw [hk]; field_simp; ring
+
+theorem tt_null_vanishes (kk kx xx d : ℝ) (hk : kk = 0) (hkx : kx = 0) :
+    (kk - 2 * kx ^ 2 / xx) ^ 2 - kk ^ 2 / d = 0 := by
+  rw [hk, hkx]; simp
+
+theorem null_plane_sep {V : Type*} [AddCommGroup V] [Module ℝ V] (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
+    (hsym : ∀ u v, B u v = B v u) (k y : V) (c : ℝ) (hk : B k k = 0) (hky : B k y = 0) :
+    B k (c • k + y) = 0 ∧ B (c • k + y) (c • k + y) = B y y := by
+  have hyk : B y k = 0 := by rw [hsym]; exact hky
+  constructor
+  · simp [hk, hky]
+  · simp [hk, hky, hyk]
+
+/-! ### T12. Capacity = entropy on each generator (1+1 CFT)
+For an interval in a 1+1 CFT, `log Tr ρⁿ = −(c/6)(n − 1/n) Λ` with `Λ = log(ℓ/ε)`.
+`⟨K⟩ = −∂ₙ log Tr ρⁿ|₁` and `Var K = ∂ₙ² log Tr ρⁿ|₁`. Both equal `(c/3) Λ`. -/
+theorem cft2_first (c Λ n : ℝ) (hn : n ≠ 0) :
+    HasDerivAt (fun n : ℝ => -(c / 6) * (n - n⁻¹) * Λ) (-(c / 6) * (1 + (n ^ 2)⁻¹) * Λ) n := by
+  have h := (((hasDerivAt_id n).sub (hasDerivAt_inv hn)).const_mul (-(c / 6))).mul_const Λ
+  refine h.congr_deriv ?_
+  ring
+
+theorem cft2_second (c Λ n : ℝ) (hn : n ≠ 0) :
+    HasDerivAt (fun n : ℝ => -(c / 6) * (1 + (n ^ 2)⁻¹) * Λ) (c / 3 * Λ / n ^ 3) n := by
+  have h2 : HasDerivAt (fun n : ℝ => (n ^ 2)⁻¹) (-(2 * n) / (n ^ 2) ^ 2) n := by
+    have := (hasDerivAt_pow 2 n).inv (pow_ne_zero 2 hn)
+    refine this.congr_deriv ?_
+    simp
+  have h := (((hasDerivAt_const n (1 : ℝ)).add h2).const_mul (-(c / 6))).mul_const Λ
+  refine h.congr_deriv ?_
+  field_simp; ring
+
+theorem cft2_capacity_eq_entropy (c Λ : ℝ) :
+    -(-(c / 6) * (1 + ((1 : ℝ) ^ 2)⁻¹) * Λ) = c / 3 * Λ / (1 : ℝ) ^ 3 := by
+  ring
+
+/-! ### T13. No photon probe can beat the Fresnel bound
+Under A8 the strain PSD is `2 (l²/a)(L/c)`. Diffraction forces `a ≥ λ L`, so the PSD is at most
+`2 l²/(c λ)` whatever the arm length. -/
+theorem fresnel_psd_bound (l L a lam c : ℝ) (hL : 0 < L) (hlam : 0 < lam) (hc : 0 < c)
+    (ha : lam * L ≤ a) : 2 * (l ^ 2 / a) * (L / c) ≤ 2 * l ^ 2 / (c * lam) := by
+  have ha0 : 0 < a := lt_of_lt_of_le (by positivity) ha
+  rw [show 2 * (l ^ 2 / a) * (L / c) = 2 * l ^ 2 * L / (a * c) by field_simp,
+    div_le_div_iff₀ (by positivity) (by positivity)]
+  nlinarith [mul_le_mul_of_nonneg_left ha (by positivity : (0:ℝ) ≤ 2 * l ^ 2 * c)]
+
 end LCE
 
 #print axioms LCE.null_cone_lemma
@@ -219,3 +275,10 @@ end LCE
 #print axioms LCE.a7_first_order
 #print axioms LCE.h6_delta_area
 #print axioms LCE.h6_boost_uncertainty
+#print axioms LCE.tt_null
+#print axioms LCE.tt_null_vanishes
+#print axioms LCE.null_plane_sep
+#print axioms LCE.cft2_first
+#print axioms LCE.cft2_second
+#print axioms LCE.cft2_capacity_eq_entropy
+#print axioms LCE.fresnel_psd_bound

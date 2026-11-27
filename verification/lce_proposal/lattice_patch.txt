@@ -1,0 +1,45 @@
+Lx=12 Ly=32 m=0.5 gap=1.110 clip=1e-12:  S=8.3313  Var K=14.5608  kappa=C/S=1.7477  S per site of line=0.2604
+  w= 1: Var(K_a)=     4.215   extensive share C*w/Ly=  0.455   ratio=    9.26   Cov(adjacent)=    -0.682   Cov(opposite)=-4.34e-05
+  w= 2: Var(K_a)=     7.067   extensive share C*w/Ly=  0.910   ratio=    7.77   Cov(adjacent)=    -3.534   Cov(opposite)=-6.09e-05
+  w= 4: Var(K_a)=     7.067   extensive share C*w/Ly=  1.820   ratio=    3.88   Cov(adjacent)=    -2.776   Cov(opposite)=-7.64e-05
+  w= 8: Var(K_a)=     8.581   extensive share C*w/Ly=  3.640   ratio=    2.36   Cov(adjacent)=    -2.471   Cov(opposite)= 8.01e-04
+  w=4, strip truncated to depth 1: Var=     2.991
+  w=4, strip truncated to depth 2: Var=     4.263
+  w=4, strip truncated to depth 4: Var=     7.315
+  w=4, strip truncated to depth 6: Var=     7.067
+Lx=16 Ly=32 m=0.5 gap=1.066 clip=1e-12:  S=8.3536  Var K=14.5056  kappa=C/S=1.7364  S per site of line=0.2611
+  w= 1: Var(K_a)=     5.092   extensive share C*w/Ly=  0.453   ratio=   11.23   Cov(adjacent)=    -0.795   Cov(opposite)=-2.87e-04
+  w= 2: Var(K_a)=     8.595   extensive share C*w/Ly=  0.907   ratio=    9.48   Cov(adjacent)=    -4.273   Cov(opposite)=-3.84e-04
+  w= 4: Var(K_a)=     8.644   extensive share C*w/Ly=  1.813   ratio=    4.77   Cov(adjacent)=    -3.669   Cov(opposite)=-7.87e-04
+  w= 8: Var(K_a)=     9.950   extensive share C*w/Ly=  3.626   ratio=    2.74   Cov(adjacent)=    -3.167   Cov(opposite)= 9.44e-03
+  w=4, strip truncated to depth 1: Var=     2.999
+  w=4, strip truncated to depth 2: Var=     4.275
+  w=4, strip truncated to depth 4: Var=     7.386
+  w=4, strip truncated to depth 8: Var=     8.644
+Lx=16 Ly=48 m=0.5 gap=1.066 clip=1e-12:  S=12.5303  Var K=21.7580  kappa=C/S=1.7364  S per site of line=0.2610
+  w= 1: Var(K_a)=     5.088   extensive share C*w/Ly=  0.453   ratio=   11.23   Cov(adjacent)=    -0.795   Cov(opposite)=-2.27e-05
+  w= 2: Var(K_a)=     8.587   extensive share C*w/Ly=  0.907   ratio=    9.47   Cov(adjacent)=    -4.273   Cov(opposite)=-1.99e-05
+  w= 4: Var(K_a)=     8.628   extensive share C*w/Ly=  1.813   ratio=    4.76   Cov(adjacent)=    -3.658   Cov(opposite)=-1.40e-05
+  w= 8: Var(K_a)=     9.938   extensive share C*w/Ly=  3.626   ratio=    2.74   Cov(adjacent)=    -3.162   Cov(opposite)= 1.38e-04
+  w=4, strip truncated to depth 1: Var=     2.999
+  w=4, strip truncated to depth 2: Var=     4.275
+  w=4, strip truncated to depth 4: Var=     7.380
+  w=4, strip truncated to depth 8: Var=     8.628
+Lx=16 Ly=32 m=0.5 gap=1.066 clip=1e-10:  S=8.3536  Var K=14.5056  kappa=C/S=1.7364  S per site of line=0.2611
+  w= 1: Var(K_a)=     3.363   extensive share C*w/Ly=  0.453   ratio=    7.42   Cov(adjacent)=    -0.482   Cov(opposite)=-4.78e-04
+  w= 2: Var(K_a)=     5.762   extensive share C*w/Ly=  0.907   ratio=    6.36   Cov(adjacent)=    -2.599   Cov(opposite)=-7.07e-04
+  w= 4: Var(K_a)=     6.324   extensive share C*w/Ly=  1.813   ratio=    3.49   Cov(adjacent)=    -2.388   Cov(opposite)=-1.06e-04
+  w= 8: Var(K_a)=     7.872   extensive share C*w/Ly=  3.626   ratio=    2.17   Cov(adjacent)=    -2.139   Cov(opposite)= 3.12e-02
+  w=4, strip truncated to depth 1: Var=     2.999
+  w=4, strip truncated to depth 2: Var=     4.242
+  w=4, strip truncated to depth 4: Var=     5.982
+  w=4, strip truncated to depth 8: Var=     6.324
+Lx=16 Ly=32 m=1.0 gap=2.034 clip=1e-12:  S=6.8873  Var K=13.6862  kappa=C/S=1.9872  S per site of line=0.2152
+  w= 1: Var(K_a)=     1.886   extensive share C*w/Ly=  0.428   ratio=    4.41   Cov(adjacent)=    -0.281   Cov(opposite)=-1.93e-04
+  w= 2: Var(K_a)=     3.210   extensive share C*w/Ly=  0.855   ratio=    3.75   Cov(adjacent)=    -1.365   Cov(opposite)=-2.90e-04
+  w= 4: Var(K_a)=     3.691   extensive share C*w/Ly=  1.711   ratio=    2.16   Cov(adjacent)=    -1.025   Cov(opposite)=-5.97e-04
+  w= 8: Var(K_a)=     5.331   extensive share C*w/Ly=  3.422   ratio=    1.56   Cov(adjacent)=    -0.957   Cov(opposite)= 4.61e-03
+  w=4, strip truncated to depth 1: Var=     2.993
+  w=4, strip truncated to depth 2: Var=     3.745
+  w=4, strip truncated to depth 4: Var=     4.977
+  w=4, strip truncated to depth 8: Var=     3.691

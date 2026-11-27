@@ -1,7 +1,8 @@
 # A fluctuation rule for emergent spacetime: "local capacity = entropy" (LCE)
 
 2026-11-23. Status: **conjecture with a kill list**, not a discovery and not a unified theory.
-Derivations are kernel-checked in `LCE.lean` (15 theorems, clean axioms); numbers are in `numbers.py` / `numbers.txt`.
+Derivations are kernel-checked in `LCE.lean` (22 theorems, clean axioms); numbers are in `numbers.py` / `numbers.txt`,
+the lattice test in `lattice_patch.py` / `lattice_patch.txt`. A short write-up is in `note.tex`.
 The kernel checks that each consequence follows from the assumptions. Nothing here checks the assumptions.
 
 ## What this is and is not
@@ -27,7 +28,8 @@ coupling comes out as 8πG/c³ when the entropy density is 1/4l_p² (`jacobson_c
 (Raychaudhuri, Unruh temperature, Bianchi identity) is cited, not formalised.
 
 ## The new postulate
-> **H6 (LCE).** For *every* patch a of a holographic screen, down to a few Planck areas,
+> **H6 (LCE).** For *every* patch a of a holographic screen (precisely: every bundle of null generators of the
+> horizon through a; see "Model test of H6"), down to a few Planck areas,
 > the variance of the modular Hamiltonian equals its mean: Var(K_a) = ⟨K_a⟩ = a / 4l_p².
 
 Where it comes from: Verlinde and Zurek use Var(K) = ⟨K⟩ = A/4G for the *whole* screen of a causal diamond
@@ -124,6 +126,55 @@ construction (conditional on that preprint being right and on its clock being wh
 The size of the area fluctuation per patch remains a postulate. The paper's own fluctuations are Planck-suppressed,
 so it sides with "nothing at the Verlinde–Zurek level".
 
+## Model test of H6 (2026-11-27)
+Question: in a model where everything is computable, do patches of the screen fluctuate independently, with variance = entropy?
+The answer depends on how a patch is cut out.
+
+**Patches of null generators: yes, for free fields.**
+- The gravity-side patch operator is the boost energy carried by the horizon generators through the patch:
+  [A(∞) − A(Λ)]/4G = 2π ∫ (λ − Λ) ⟨T_kk⟩ dλ d²y, generator by generator (linearised Raychaudhuri; Wall, arXiv:1105.3445, §2.2).
+  This is an expectation-value statement there; reading it as an operator relation is part of F5′.
+- The null-plane modular Hamiltonian is local per generator, with "no cross terms mixing the different null rays"
+  (Casini–Teste–Torroba, arXiv:1703.10656, for CFTs and their massive deformations).
+- For free scalars, spinors, photons and linearised gravitons the horizon algebra is a tensor product over generators
+  and the vacuum factorises (Wall, §2.3, §3–4). Each generator carries a chiral 1+1 CFT.
+- Kernel-checked here: the CFT two-point function of T_kk vanishes between different generators of a null plane
+  (`tt_null`, `tt_null_vanishes`, `null_plane_sep`, from the Osborn–Petkou form). The variance of K is a two-point
+  quantity, so Cov(K_a, K_b) = 0 for disjoint patches in any CFT, up to contact terms.
+- Kernel-checked here: in a 1+1 CFT, −∂ₙ log Tr ρⁿ and ∂ₙ² log Tr ρⁿ at n = 1 are both (c/3) log(ℓ/ε)
+  (`cft2_first`, `cft2_second`, `cft2_capacity_eq_entropy`). So on each generator variance = entropy at leading order.
+- Together: for free fields on a null horizon, both halves of H6 hold. What remains assumed is the number of
+  generators per unit area. In field theory it is infinite (Wall §2.8; CTT: "the central charge is UV divergent").
+  H6 amounts to cutting it off so that the entropy is a/4l_p² (F3).
+- For interacting fields ultralocality is not established (Wall: "not obvious"); only the two-point statement above is general.
+
+**Patches cut at equal time: no** (`lattice_patch.py`, free lattice Dirac fermions, half-space region, strips of width w).
+- Totals behave: S and Var(K) are extensive along the entangling line and stable in system size. Their ratio is κ = 1.74
+  at mass 0.5 and 1.99 at mass 1.0: not 1, as expected for a non-universal lattice ratio.
+- Strips do not: Var(K_strip) ≈ 0.45·w + 7, where the constant comes from the two side cuts and grows with the depth
+  of the region. Adjacent strips are *anticorrelated* (covariance ≈ −3 to −4). Strips half a system apart are uncorrelated (10⁻⁴).
+- Reason: cutting ∫ x·T₀₀ sharply in y lets energy fluctuate across the cut. On a null plane there is no such exchange.
+- The side-cut constant moves with the numerical clipping of the entanglement spectrum (7 at 10⁻¹², 5 at 10⁻¹⁰), so only
+  its existence and sign are meaningful.
+
+**Consequence.** H6 must be stated for patches of *null generators* of the horizon, not for spatial strips. In that form
+it is a theorem for free fields plus a counting assumption, rather than a bare postulate. The earlier wording
+("every patch of a holographic screen") was too loose.
+
+## Search for a positive test (2026-11-27)
+Diffraction forces a ≥ λL. Two ceilings follow (`numbers.txt`):
+- **Strain noise**, under A8: at most l_p √(2/(cλ)) for photons, whatever the arm length (`fresnel_psd_bound`).
+  That is 1×10⁻³⁶ /√Hz for a 1064 nm laser and 1×10⁻³⁴ for 0.1 nm X-rays. Best instrument noise anywhere: 5×10⁻²⁴.
+  For matter waves the ceiling is l_p √(2m/h), so heavier probes do better: 4×10⁻³² for thermal neutrons,
+  6×10⁻³⁰ for the heaviest molecules interfered so far.
+- **Phase jitter per pass**: δφ = 2π l_p √L / λ^{3/2}. It is 10⁻¹⁹ rad for X-ray and Mössbauer photons over 1 m,
+  10⁻²⁰ for neutrons and atoms, 10⁻¹⁴ for 25 kDa molecules.
+  It reaches 1 rad only at λ ≈ 2×10⁻²³ m over 1 m: a photon of 6×10¹⁶ eV, or a 30 μg object moving at 1 mm/s.
+- **Conclusion: no existing or proposed experiment comes within ten orders of magnitude.** The least hopeless
+  direction is matter-wave interferometry with heavy objects, where the gap to the current mass record
+  (about 4×10⁻²³ kg) is 15 orders. Treating a matter wave's Fresnel zone as its screen patch is an extra assumption.
+  Probe parameters were taken from memory and are order-of-magnitude only.
+
 ## Verdict
 - **Survives every existing constraint**, by 12 to 15 orders of magnitude. That is a weak virtue: it survives because it predicts almost nothing.
 - **Refutable, but only one way.** LCE predicts that GQuEST and its successors see *nothing* at the VZ level.
@@ -132,25 +183,30 @@ so it sides with "nothing at the Verlinde–Zurek level".
 - **Not positively testable with foreseeable technology.** A direct detection needs strain sensitivity l_p/√a:
   10⁻³⁴ for centimetre beams. The only lever is a small transverse area. At a = (1 Å)² the fractional jitter
   is 10⁻²⁵, at nuclear size 10⁻²⁰. No experiment measures a macroscopic path through a patch that small.
-- **Novelty: low.** The ingredients are all in the literature (Jacobson, Verlinde–Zurek, capacity of entanglement,
-  Ng–van Dam), and VZ already discussed an uncorrelated branch. What may be new: (i) demanding capacity = entropy
-  patch-wise and noting that this alone forces a white spectrum, (ii) the transverse-area law δL = l_p L/√a,
-  (iii) the (l_p² L)^{1/3} scale as a Fresnel crossover. A brief search found no prior statement of these; that is
-  not evidence there is none.
-- **Weakest links, in order:** H6 (modular Hamiltonians of sub-patches of a screen are not sharply defined in local QFT,
-  and nothing derives the patch variance); then A7 (linear rather than VZ's quadratic dictionary; now supported at first
-  order by the clock of arXiv:2611.34924, see above); then F5′ outside AdS (same preprint).
+- **Novelty: low.** The ingredients are all in the literature (Jacobson, Wall, Casini–Teste–Torroba, Verlinde–Zurek,
+  capacity of entanglement, Ng–van Dam). What may be new: (i) combining null-plane ultralocality with capacity = entropy
+  to get a white transverse spectrum for area fluctuations, (ii) the transverse-area law δL = l_p L/√a,
+  (iii) the (l_p² L)^{1/3} scale as a Fresnel crossover. Two brief searches found no paper concluding δ-correlated area
+  fluctuations. The Verlinde–Zurek line of work finds the opposite (a transverse Green function, roughly log-correlated).
+  Closest related: Ciambelli–He–Zurek (arXiv:2504.12282, δ-function brackets on the horizon, an angle-averaged area
+  uncertainty bound) and Carney–Karydas–Sivaramakrishnan (arXiv:2409.03894, graviton effective field theory gives
+  ΔL ~ l_p, abstract only read), which agrees with the LCE monopole. A brief search is not evidence of absence.
+- **Weakest links, in order (updated 2026-11-27):** (1) the cutoff that turns "infinitely many generators" into a/4l_p²
+  cells, and the step from free to interacting fields; (2) reading the area–boost-energy relation as an operator
+  statement (F5′); (3) A7 beyond first order; (4) A8, which only affects the comparison with noise spectra.
 
 ## What would make this stronger
 1. (Partly done, see the section on arXiv:2611.34924.) Replace A7 by a derivation: compute the light-travel-time operator for a beam through a diamond whose screen
    obeys H6 (the 't Hooft shock-wave commutator is the natural tool) and see whether δL = l_p L/√a survives.
-2. Check H6 in a solvable model: sub-regions of the bifurcation surface in a 2+1 holographic CFT, where
-   capacity of entanglement for sub-intervals is computable.
-3. Find a system with a small transverse area and a long path (channelled particles, neutron interferometry,
-   Mössbauer photons) and work out whether 10⁻²⁰–10⁻²⁵ fractional jitter is reachable.
+2. (Done for free fields, see "Model test of H6".) Open: interacting fields, where ultralocality is not established.
+3. (Done, see "Search for a positive test": nothing within ten orders of magnitude.)
 
 ## Sources checked (primary, via arXiv TeX; 2026-11-23)
 VZ 1902.08207 (formula, quadratic chain, 1/(ℓ²+ℓ+1) spectrum, uncorrelated ansatz); VZ 1911.02018 (⟨ΔK²⟩ = ⟨K⟩ = A/4G);
 Li–Lee–Chen–Zurek 2209.07543 (pixellon limits); GQuEST 2404.07524 (L = 5 m, 3 mm beam, 15.6 MHz); Holometer 1512.01216
 (39.06 m, PSD < 0.25 t_p); Perlman et al. 1411.7262; Ng–van Dam gr-qc/9906003; de Boer et al. 1807.07357;
 LIGO-T2000012 and 1411.4547 (O3 noise, 6.2 cm beam). Not verified: GEO600 inputs, the Holometer beam radius.
+Added 2026-11-27 (primary, via arXiv TeX): Wall 1105.3445 (ultralocality, chiral CFT per generator, linearised Raychaudhuri);
+Casini–Teste–Torroba 1703.10656 (null-plane modular Hamiltonian, Markov property); Osborn–Petkou hep-th/9307010 Eq. (2.23);
+Belin–Hofman–Mathys–Walters 2011.13862 §4.1; Cordova–Shao 1810.05706 §3.2; de Boer et al. 1807.07357 §3, §5.1;
+Chandrasekaran 2611.34924 (see `../chandrasekaran_nullcone/`). Abstract only: Carney–Karydas–Sivaramakrishnan 2409.03894.

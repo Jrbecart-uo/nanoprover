@@ -52,3 +52,31 @@ for _ in range(200):
 p = (lo+hi)/2
 print(f"\nTwo-level cell with Var(-ln rho) = S: p = {p:.6f}, modular gap ln((1-p)/p) = {math.log((1-p)/p):.4f}, entropy per cell s0 = {S(p):.4f} nat")
 print(f"  -> cell area 4 lp^2 s0 = {4*S(p):.3f} lp^2")
+
+# ---------------------------------------------------------------------------------------------
+# Search for a positive test (item 2).  Two general ceilings, both from the Fresnel limit a >= lambda*L:
+#   (i)  strain ASD under A8 (refresh time L/v):  ASD <= lp*sqrt(2/(v*lambda))   [theorem fresnel_psd_bound for v=c]
+#        for a matter wave v*lambda = h/m, so ASD <= lp*sqrt(2m/h): heavier is better.
+#   (ii) phase jitter per pass: dphi = 2 pi lp sqrt(L) / lambda^(3/2); it reaches 1 rad at
+#        lambda_1 = (2 pi lp)^(2/3) L^(1/3), i.e. momentum p_1 = h/lambda_1.
+# Probe parameters below are typical values quoted FROM MEMORY (not re-verified against papers).
+h = 6.62607015e-34
+print("\nPositive-test survey (Fresnel-limited probes; parameters from memory, order of magnitude)")
+print(f"{'probe':38s} {'lambda [m]':>10s} {'L [m]':>8s} {'dL [m]':>9s} {'dphi [rad]':>10s} {'ASD ceiling':>11s}")
+probes = [  # name, wavelength, path, speed
+ ("laser 1064 nm (LIGO-like)",            1.064e-6, 4000.0, c),
+ ("X-ray 0.1 nm interferometer",          1.0e-10,  1.0,    c),
+ ("Moessbauer 14.4 keV photon",           8.6e-11,  1.0,    c),
+ ("thermal neutron 2 A",                  2.0e-10,  0.1,    1978.0),
+ ("Cs atom fountain (v ~ 4 m/s)",         7.5e-10,  10.0,   4.0),
+ ("25 kDa molecule (53 fm, 2 m)",         5.3e-14,  2.0,    300.0),
+ ("hypothetical 1e-17 kg at 1 mm/s",      6.6e-14,  1.0,    1e-3),
+]
+for name, lam, L, v in probes:
+    dL = lp * math.sqrt(L / lam); dphi = 2 * math.pi * dL / lam; ceil = lp * math.sqrt(2 / (v * lam))
+    print(f"{name:38s} {lam:10.2e} {L:8.1f} {dL:9.2e} {dphi:10.2e} {ceil:11.2e}")
+for L in (1.0, 100.0):
+    lam1 = (2 * math.pi * lp) ** (2 / 3) * L ** (1 / 3); p1 = h / lam1
+    print(f"  dphi = 1 rad at L = {L:5.0f} m needs lambda = {lam1:.2e} m, momentum {p1:.2e} kg m/s "
+          f"(photon energy {p1 * c / 1.602e-19:.2e} eV; or a mass of {p1 / 1e-3:.2e} kg moving at 1 mm/s)")
+print("  record matter-wave mass ~4e-23 kg (25 kDa); best strain sensitivity anywhere ~5e-24 /sqrtHz (LIGO)")
