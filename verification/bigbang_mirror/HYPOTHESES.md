@@ -1,7 +1,7 @@
 # The big bang as the mirror image of black-hole state counting: hypotheses and tests
 
 2026-11-27. Status: **a set of tested hypotheses, mostly re-deriving known results; no new explanation of the big bang.**
-Kernel checks: `BigBang.lean` (28 theorems) and `Beginning.lean` (5 theorems), PASS, clean axioms, no `sorry`. Numerics: `bb_numbers.py` / `bb_numbers.txt`.
+Kernel checks: `BigBang.lean` (28 theorems), `Beginning.lean` (5) and `BGV.lean` (14, see `BGV.md`), PASS, clean axioms, no `sorry`. Numerics: `bb_numbers.py` / `bb_numbers.txt`.
 Literature: checked against arXiv TeX sources unless marked.
 
 **Starting point.** Chandrasekaran (arXiv:2611.34924) counts the states inside a *marginally trapped* surface
@@ -126,7 +126,8 @@ The anti-trapped surfaces of H1 are what the singularity theorems feed on. In FR
 2. **No energy condition** (`expanding_universe_past_incomplete`, `bgv_average`). If H ≥ H₀ > 0 throughout the past,
    a light ray traced backwards has affine length at most a(t₀)/H₀, however far back one goes. More generally
    ∫H dλ = a(t₀) − a(t) < a(t₀), so any positive average expansion rate gives a finite length. This is the
-   Borde–Guth–Vilenkin argument in its FRW form (cited from memory: Phys. Rev. Lett. 90 (2003) 151301; not re-read).
+   Borde–Guth–Vilenkin argument in its FRW form. The general theorem, for any spacetime and observers, is now
+   kernel-checked separately: see `BGV.md`.
 3. **Inflation does not remove the beginning** (`de_sitter_past_incomplete`). For a = e^{Ht} the scale factor never
    reaches zero, yet the affine length back to t = −∞ is below e^{Ht₀}/H.
 
