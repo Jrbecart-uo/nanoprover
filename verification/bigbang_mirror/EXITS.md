@@ -58,7 +58,8 @@ Reading:
   (arXiv:1807.06209), and DESI DR2 with CMB gives +0.0023 ± 0.0011 (arXiv:2503.14738). A closed universe with
   |Ω_K| ≥ 10⁻³ is about 3σ away from that last value. So the observable window of the closed exit is mostly closed
   already; the unobservable part (longer inflation) is untouched.
-- Future reach: a forecast floor near |Ω_K| ~ 10⁻⁴ (Leonard–Bull–Allison, arXiv:1604.01410; read as a summary only).
+- Future reach (Leonard–Bull–Allison, arXiv:1604.01410, verified): "∼10⁻⁴ represents a 'floor' below which Ω_K cannot be
+  decisively distinguished from primordial fluctuations", and Stage IV surveys combined reach about 10⁻³ (95% CL) at best.
 - Known in outline: curvature is diluted as e^{−2N}. The exact bounce formula and the detectability criterion are
   elementary.
 
