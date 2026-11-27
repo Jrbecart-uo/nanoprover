@@ -172,6 +172,36 @@ theorem cell_exists : ∃ ε ∈ Set.Ioo (0 : ℝ) 4,
   obtain ⟨ε, hε, he⟩ := intermediate_value_Ioo (by norm_num : (0 : ℝ) ≤ 4) hc.continuousOn ⟨h0, h4⟩
   exact ⟨ε, hε, by simpa [f, sub_eq_zero] using he⟩
 
+/-! ### T9. A7 at first order, from the affine clock of arXiv:2611.34924 (Eqs. 3.27–3.28)
+On a shear-free cone the clock along generator `y` reads `u(y) = ϱ(y)`, the patch average is
+`ū = ∫ϱ² / ∫ϱ` and the patch area is `A = ∫ϱ²`. Write `ϱ = b(1 + ε x)` with patch means
+`m₁ = ⟨x⟩`, `m₂ = ⟨x²⟩`. Then `ū/b = (1 + 2εm₁ + ε²m₂)/(1 + εm₁)`, `A/A₀ = 1 + 2εm₁ + ε²m₂`, and
+`ū/b − 1 = ½ (A/A₀ − 1) + O(ε²)` with the explicit remainder below: the linear dictionary A7. -/
+theorem a7_first_order (ε m₁ m₂ : ℝ) (h : 1 + ε * m₁ ≠ 0) :
+    (1 + 2 * ε * m₁ + ε ^ 2 * m₂) / (1 + ε * m₁) - 1
+      = 1 / 2 * ((1 + 2 * ε * m₁ + ε ^ 2 * m₂) - 1)
+        + ε ^ 2 * (m₂ / 2 - m₁ ^ 2 - ε * m₁ * m₂ / 2) / (1 + ε * m₁) := by
+  field_simp; ring
+
+/-! ### T10. H6 against the corner commutator of arXiv:2611.34924
+There `dA/(8πG)` is canonically conjugate to the local relative boost angle `γ`, so for a patch
+`ΔA · Δγ ≥ 4π l²` (`l² = Għ`). H6 gives `ΔA = 4 l² √(a/4l²) = 2 l √a`; hence `Δγ ≥ 2π l/√a`,
+which is `π/√S_a`. -/
+theorem h6_delta_area (l a : ℝ) (hl : 0 < l) (ha : 0 ≤ a) :
+    4 * l ^ 2 * sqrt (a / (4 * l ^ 2)) = 2 * l * sqrt a := by
+  have h4 : sqrt (4 * l ^ 2) = 2 * l := by
+    rw [show (4 : ℝ) * l ^ 2 = (2 * l) ^ 2 by ring]; exact sqrt_sq (by positivity)
+  rw [sqrt_div ha, h4]; field_simp; ring
+
+theorem h6_boost_uncertainty (l a dA dγ : ℝ) (hl : 0 < l) (ha : 0 < a)
+    (hA : dA = 4 * l ^ 2 * sqrt (a / (4 * l ^ 2))) (hunc : 4 * π * l ^ 2 ≤ dA * dγ) :
+    π / sqrt (a / (4 * l ^ 2)) ≤ dγ := by
+  have hs : 0 < sqrt (a / (4 * l ^ 2)) := sqrt_pos.mpr (by positivity)
+  rw [div_le_iff₀ hs]
+  rw [hA] at hunc
+  have : 4 * l ^ 2 * π ≤ 4 * l ^ 2 * (dγ * sqrt (a / (4 * l ^ 2))) := by nlinarith [hunc]
+  exact le_of_mul_le_mul_left this (by positivity)
+
 end LCE
 
 #print axioms LCE.null_cone_lemma
@@ -186,3 +216,6 @@ end LCE
 #print axioms LCE.block_nogo
 #print axioms LCE.michelson
 #print axioms LCE.cell_exists
+#print axioms LCE.a7_first_order
+#print axioms LCE.h6_delta_area
+#print axioms LCE.h6_boost_uncertainty
