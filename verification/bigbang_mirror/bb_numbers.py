@@ -75,3 +75,21 @@ for r in (0.036, 0.01, 0.001):
     rho_e = 3 * H**2 * c**2 / (8 * math.pi * G)                 # energy density, J/m^3
     E = (rho_e * (hbar * c)**3) ** 0.25 / 1.602176634e-10          # rho^(1/4) in GeV
     print(f"  r = {r:6.3f}: S_dS = 16/(r A_s) = {S:9.2e},  H = {H:9.2e} 1/s = {H * tp:8.1e} / t_p,  energy scale ~ {E:8.1e} GeV")
+
+print("\n== Closed exit: curvature left today after a closed de Sitter bounce + inflation (Curvature.lean) ==")
+print("   assumptions: constant H during inflation, instant reheating, entropy conservation, g_reh=106.75, g_s0=3.91")
+T0 = 2.7255; g_reh, g_s0 = 106.75, 3.91
+for r in (0.036, 0.01, 0.001, 1e-5):
+    S = 16 / (r * As); Hinf = math.sqrt(math.pi / S) / tp                 # 1/s
+    rho_e = 3 * Hinf**2 * c**2 / (8 * math.pi * G)
+    Treh = (rho_e * 30 * (hbar * c)**3 / (math.pi**2 * g_reh)) ** 0.25 / kB
+    ratio = (g_s0 / g_reh) ** (1 / 3) * T0 / Treh                         # a_end / a_0
+    X = (ratio * Hinf / H0) ** 2
+    Nstar = 0.5 * math.log(X)
+    line = f"  r={r:7.0e}: T_reh={Treh*kB/1.602e-10:8.2e} GeV, N* = {Nstar:5.2f} e-folds;  N_total needed for |Omega_K| ="
+    for eps in (0.044, 0.004, 1e-3, 1e-4):
+        line += f"  {eps:g}: {0.5 * math.log(1 + X / eps):5.2f}"
+    print(line)
+print("   extra e-folds beyond N* that still leave |Omega_K| >= eps:  " +
+      ", ".join(f"{eps:g}: {0.5*math.log(1/eps):.2f}" for eps in (0.044, 0.004, 1e-3, 1e-4)))
+print("   after 10 extra e-folds |Omega_K| = %.1e; after 20: %.1e" % (math.exp(-20), math.exp(-40)))

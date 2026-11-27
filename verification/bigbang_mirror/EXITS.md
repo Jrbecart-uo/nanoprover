@@ -1,6 +1,6 @@
 # If the universe had no beginning, what must be true instead?
 
-2026-11-27. `Exits.lean`: 10 theorems, PASS under the REPL, every theorem prints
+2026-11-27. `Exits.lean` (10 theorems) and `Curvature.lean` (6 theorems): PASS under the REPL, every theorem prints
 `[propext, Classical.choice, Quot.sound]`; no `sorry`, no `native_decide`.
 Scope: homogeneous (FRW) universes obeying general relativity. Known physics; the contribution is the kernel check
 and the packaging as one classification. Not expert-reviewed.
@@ -27,6 +27,35 @@ Supporting results:
   (`no_bounce_with_ordinary_matter`).
 - The closed exit is real, not hypothetical: a = cosh t with k = 1 (de Sitter space in closed slicing) has no
   beginning and satisfies ρ + P = 0 at all times.
+
+## Could the closed exit ever be seen? (`Curvature.lean`, `bb_numbers.txt`)
+A closed universe keeps a trace of its shape: the curvature parameter |Ω_K| = 1/(aH)².
+- **Exact along the bounce** (`omega_bounce`, `omega_efolds`): for the closed de Sitter bounce, after N e-folds of
+  growth since the bounce, |Ω_K| = 1/(e^{2N} − 1).
+- **Today** (`omega_rescale`): |Ω_K| = X/(e^{2N} − 1), where X = (a_end·H_end / a₀H₀)² carries the expansion history
+  after inflation.
+- **Detectability** (`detectable_efolds`): |Ω_K| ≥ ε today exactly when N ≤ ½ log(1 + X/ε).
+- **Never exactly zero** (`never_zero`): no amount of inflation makes the curvature vanish.
+
+Numbers, assuming constant H during inflation, instant reheating and entropy conservation (my modelling choices):
+
+| inflation scale (tensor ratio r) | e-folds N* needed just to cover today's horizon | total N that leaves \|Ω_K\| = 0.004 | = 10⁻³ | = 10⁻⁴ |
+|---|---|---|---|---|
+| r = 0.036 | 61.4 | 64.1 | 64.8 | 66.0 |
+| r = 0.01 | 61.0 | 63.8 | 64.5 | 65.6 |
+| r = 0.001 | 60.5 | 63.2 | 63.9 | 65.1 |
+
+Reading:
+- The closed exit is visible only if inflation lasted **at most about 3 to 5 e-folds more than the bare minimum**:
+  2.8 extra for the current 2σ limit of about 0.004, 3.5 for 10⁻³, 4.6 for 10⁻⁴. Ten extra e-folds leave 2×10⁻⁹.
+- So a detection of negative Ω_K (positive curvature) would be strong support for the closed exit and for
+  "just enough" inflation at once. A null result excludes nothing, at any precision.
+- This is the same narrow window as the "just enough inflation" large-scale cutoff tested against Planck data in the
+  separate cosmology notes (github.com/Jrbecart-uo/cosmology, section 9: allowed, not needed, under 1σ).
+  The two signatures would have to appear together.
+- Known in outline: curvature is diluted as e^{−2N}. The exact bounce formula and the detectability criterion are
+  elementary. The current limit (±0.002, Planck 2018 with BAO) and the 10⁻³–10⁻⁴ future targets are quoted from
+  memory and were not re-checked.
 
 ## What this says about the mystery
 - **The beginning is not optional under ordinary assumptions.** Within homogeneous general relativity, with flat or

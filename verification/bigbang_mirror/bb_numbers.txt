@@ -40,3 +40,12 @@ closed form: S_rad/S_bound = 0.1933 * g^(1/4) * sqrt(t_p/t)
   r =  0.036: S_dS = 16/(r A_s) =  2.12e+11,  H =  7.15e+37 1/s =  3.9e-06 / t_p,  energy scale ~  1.4e+16 GeV
   r =  0.010: S_dS = 16/(r A_s) =  7.62e+11,  H =  3.77e+37 1/s =  2.0e-06 / t_p,  energy scale ~  1.0e+16 GeV
   r =  0.001: S_dS = 16/(r A_s) =  7.62e+12,  H =  1.19e+37 1/s =  6.4e-07 / t_p,  energy scale ~  5.8e+15 GeV
+
+== Closed exit: curvature left today after a closed de Sitter bounce + inflation (Curvature.lean) ==
+   assumptions: constant H during inflation, instant reheating, entropy conservation, g_reh=106.75, g_s0=3.91
+  r=  4e-02: T_reh=5.79e+15 GeV, N* = 61.35 e-folds;  N_total needed for |Omega_K| =  0.044: 62.91  0.004: 64.11  0.001: 64.81  0.0001: 65.96
+  r=  1e-02: T_reh=4.20e+15 GeV, N* = 61.03 e-folds;  N_total needed for |Omega_K| =  0.044: 62.59  0.004: 63.79  0.001: 64.48  0.0001: 65.64
+  r=  1e-03: T_reh=2.36e+15 GeV, N* = 60.46 e-folds;  N_total needed for |Omega_K| =  0.044: 62.02  0.004: 63.22  0.001: 63.91  0.0001: 65.06
+  r=  1e-05: T_reh=7.47e+14 GeV, N* = 59.30 e-folds;  N_total needed for |Omega_K| =  0.044: 60.87  0.004: 62.06  0.001: 62.76  0.0001: 63.91
+   extra e-folds beyond N* that still leave |Omega_K| >= eps:  0.044: 1.56, 0.004: 2.76, 0.001: 3.45, 0.0001: 4.61
+   after 10 extra e-folds |Omega_K| = 2.1e-09; after 20: 4.2e-18
