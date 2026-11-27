@@ -1,6 +1,6 @@
 # The Borde–Guth–Vilenkin theorem, kernel-checked
 
-2026-11-27. `BGV.lean`: 14 theorems, PASS under the REPL (full `import Mathlib`, Lean v4.32.0-rc1); every theorem
+2026-11-27. `BGV.lean`: 16 theorems, PASS under the REPL (full `import Mathlib`, Lean v4.32.0-rc1); every theorem
 prints `[propext, Classical.choice, Quot.sound]`; no `sorry`, no `native_decide`.
 Source: Borde, Guth, Vilenkin, "Inflationary spacetimes are not past-complete", arXiv:gr-qc/0110012 (TeX read in full).
 
@@ -23,7 +23,8 @@ the past: the spacetime is not past-complete. No homogeneity, no isotropy, no Ei
 | dF/dτ = H in the timelike case; F > 0 | `Ft_deriv`, `Ft_pos` |
 | Averaged form, as in the paper: ∫H dτ = F(γ_f) − F(γ_i) < F(γ_f) | `bgv_null_integral`, `bgv_timelike_integral` |
 | Pointwise form: H ≥ H₀ > 0 on [τ_i, τ_f] ⇒ H₀(τ_f − τ_i) < F(γ_f) | `mvt_lower`, `bgv_null`, `bgv_timelike` |
-| **Incompleteness, from the geometry:** a geodesic defined for all past τ cannot have H ≥ H₀ > 0 throughout | `bgv_null_incomplete`, `bgv_timelike_incomplete` |
+| **Incompleteness under the paper's hypothesis, from the geometry:** a geodesic defined for all past τ cannot have average expansion rate ≥ H₀ > 0 over [τ_i, τ_f] for arbitrarily early τ_i | `bgv_null_incomplete_avg`, `bgv_timelike_incomplete_avg` |
+| The same with a pointwise bound H ≥ H₀ > 0 throughout | `bgv_null_incomplete`, `bgv_timelike_incomplete` |
 | The general H reduces to ȧ/a in flat FRW | `frw_reduction` (Christoffel symbols computed by hand) |
 
 ## How it is set up, and its limits
@@ -37,8 +38,9 @@ the past: the spacetime is not past-complete. No homogeneity, no isotropy, no Ei
   what makes H a Hubble rate (its Eq. 8); the mathematics only uses that the test path is a geodesic.
 - **Integrability of H** is a hypothesis of the averaged form. The pointwise form needs none.
 - **Comoving paths are excluded** (γ > 1 is assumed for particles), as in the paper.
-- The two incompleteness theorems use a uniform lower bound H ≥ H₀, which is stronger than the paper's "H_av > 0".
-  The averaged theorems give the paper's inequality itself.
+- The averaged incompleteness theorems (added 2026-11-27) use the paper's condition: no H₀ > 0 with
+  ∫H dτ ≥ H₀(τ_f − τ_i) for arbitrarily early τ_i. H may be negative on parts of the path.
+- Public copy: https://github.com/Jrbecart-uo/bgv-lean (Apache-2.0), which also holds the exits, curvature and bounce files.
 
 ## What the theorem does not say (from the paper and its critics)
 - Incompleteness means the geodesic reaches "the boundary of the inflating region", not necessarily a curvature

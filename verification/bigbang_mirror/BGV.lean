@@ -20,6 +20,9 @@
           ∫ H dτ = F(γ(τ_f)) − F(γ(τᵢ)) < F(γ(τ_f)), for integrable H.
     * `bgv_null_incomplete`, `bgv_timelike_incomplete` : a geodesic defined for all past τ cannot
         have H ≥ H₀ > 0 throughout.
+    * `bgv_null_incomplete_avg`, `bgv_timelike_incomplete_avg` : the paper's hypothesis. A geodesic
+        defined for all past τ cannot have AVERAGE expansion rate ≥ H₀ > 0 over [τᵢ, τ_f] for
+        arbitrarily early τᵢ.
   All statements are tensorial and local, so they hold chart by chart on a manifold; the
   manifold-level packaging is not formalised (Mathlib has no Levi-Civita connection yet).
 -/
@@ -241,6 +244,72 @@ theorem bgv_timelike_incomplete (u : E → (E →L[ℝ] ℝ)) (Du : ℝ → (E �
   have e : H₀ * (τf - τi) = Ft (γ τf) + H₀ := by rw [hτi]; field_simp; ring
   linarith
 
+/-! ### Incompleteness under the paper's own hypothesis: a positive AVERAGE expansion rate
+`H_av(τᵢ, τ_f) = (τ_f − τᵢ)⁻¹ ∫ H dτ`. The theorems below say: along a geodesic defined for all
+past `τ`, there is no `H₀ > 0` such that `H_av(τᵢ, τ_f) ≥ H₀` for arbitrarily early `τᵢ`.
+Equivalently, the average expansion rate over `[τᵢ, τ_f]` has non-positive upper limit as
+`τᵢ → −∞`. No pointwise bound on `H` is assumed; `H` may be negative on parts of the path. -/
+
+/-- BGV, null geodesics, averaged hypothesis. -/
+theorem bgv_null_incomplete_avg (u : E → (E →L[ℝ] ℝ)) (Du : ℝ → (E →L[ℝ] (E →L[ℝ] ℝ)))
+    (Γ : E → (E →L[ℝ] E →L[ℝ] E)) (x v : ℝ → E) (τf : ℝ)
+    (hx : ∀ τ, HasDerivAt x (v τ) τ)
+    (hv : ∀ τ, HasDerivAt v (-(Γ (x τ) (v τ) (v τ))) τ)
+    (hu : ∀ τ, HasFDerivAt u (Du τ) (x τ))
+    (hγ : ∀ τ ≤ τf, 0 < -(u (x τ) (v τ)))
+    (hint : ∀ τi, IntervalIntegrable
+      (fun τ => (Du τ (v τ) (v τ) - u (x τ) (Γ (x τ) (v τ) (v τ))) / (-(u (x τ) (v τ))) ^ 2)
+      MeasureTheory.volume τi τf) :
+    ¬ ∃ H₀ > 0, ∀ T, ∃ τi ≤ T, τi < τf ∧ H₀ * (τf - τi) ≤
+      ∫ τ in τi..τf, (Du τ (v τ) (v τ) - u (x τ) (Γ (x τ) (v τ) (v τ))) / (-(u (x τ) (v τ))) ^ 2 := by
+  rintro ⟨H₀, hH₀, hav⟩
+  set γ : ℝ → ℝ := fun s => -(u (x s) (v s)) with hγdef
+  set γ' : ℝ → ℝ := fun τ => -(Du τ (v τ) (v τ) - u (x τ) (Γ (x τ) (v τ) (v τ))) with hγ'def
+  have hpf : 0 < 1 / γ τf := one_div_pos.mpr (hγ τf le_rfl)
+  obtain ⟨τi, hτi, hlt, hle⟩ := hav (τf - (1 / γ τf / H₀ + 1))
+  have hfun : (fun τ => (Du τ (v τ) (v τ) - u (x τ) (Γ (x τ) (v τ) (v τ))) / (-(u (x τ) (v τ))) ^ 2)
+      = fun t => -γ' t / γ t ^ 2 := by
+    funext t; simp only [hγdef, hγ'def]; rw [neg_neg]
+  have hint' := hint τi
+  rw [hfun] at hle hint'
+  have hup := (bgv_null_integral γ γ' τi τf hlt.le
+    (fun t _ => gamma_deriv u (Du t) Γ x v t (hx t) (hv t) (hu t))
+    (fun t ht => hγ t ht.2) hint').2
+  have h1 : 1 / γ τf / H₀ + 1 ≤ τf - τi := by linarith
+  have h2 : H₀ * (1 / γ τf / H₀ + 1) ≤ H₀ * (τf - τi) := mul_le_mul_of_nonneg_left h1 hH₀.le
+  have e : H₀ * (1 / γ τf / H₀ + 1) = 1 / γ τf + H₀ := by field_simp
+  linarith
+
+/-- BGV, timelike geodesics, averaged hypothesis. -/
+theorem bgv_timelike_incomplete_avg (u : E → (E →L[ℝ] ℝ)) (Du : ℝ → (E →L[ℝ] (E →L[ℝ] ℝ)))
+    (Γ : E → (E →L[ℝ] E →L[ℝ] E)) (x v : ℝ → E) (τf : ℝ)
+    (hx : ∀ τ, HasDerivAt x (v τ) τ)
+    (hv : ∀ τ, HasDerivAt v (-(Γ (x τ) (v τ) (v τ))) τ)
+    (hu : ∀ τ, HasFDerivAt u (Du τ) (x τ))
+    (hγ : ∀ τ ≤ τf, 1 < -(u (x τ) (v τ)))
+    (hint : ∀ τi, IntervalIntegrable
+      (fun τ => (Du τ (v τ) (v τ) - u (x τ) (Γ (x τ) (v τ) (v τ))) / ((-(u (x τ) (v τ))) ^ 2 - 1))
+      MeasureTheory.volume τi τf) :
+    ¬ ∃ H₀ > 0, ∀ T, ∃ τi ≤ T, τi < τf ∧ H₀ * (τf - τi) ≤
+      ∫ τ in τi..τf, (Du τ (v τ) (v τ) - u (x τ) (Γ (x τ) (v τ) (v τ))) / ((-(u (x τ) (v τ))) ^ 2 - 1) := by
+  rintro ⟨H₀, hH₀, hav⟩
+  set γ : ℝ → ℝ := fun s => -(u (x s) (v s)) with hγdef
+  set γ' : ℝ → ℝ := fun τ => -(Du τ (v τ) (v τ) - u (x τ) (Γ (x τ) (v τ) (v τ))) with hγ'def
+  have hpf : 0 < Ft (γ τf) := Ft_pos _ (hγ τf le_rfl)
+  obtain ⟨τi, hτi, hlt, hle⟩ := hav (τf - (Ft (γ τf) / H₀ + 1))
+  have hfun : (fun τ => (Du τ (v τ) (v τ) - u (x τ) (Γ (x τ) (v τ) (v τ))) / ((-(u (x τ) (v τ))) ^ 2 - 1))
+      = fun t => -γ' t / (γ t ^ 2 - 1) := by
+    funext t; simp only [hγdef, hγ'def]; rw [neg_neg]
+  have hint' := hint τi
+  rw [hfun] at hle hint'
+  have hup := (bgv_timelike_integral γ γ' τi τf hlt.le
+    (fun t _ => gamma_deriv u (Du t) Γ x v t (hx t) (hv t) (hu t))
+    (fun t ht => hγ t ht.2) hint').2
+  have h1 : Ft (γ τf) / H₀ + 1 ≤ τf - τi := by linarith
+  have h2 : H₀ * (Ft (γ τf) / H₀ + 1) ≤ H₀ * (τf - τi) := mul_le_mul_of_nonneg_left h1 hH₀.le
+  have e : H₀ * (Ft (γ τf) / H₀ + 1) = Ft (γ τf) + H₀ := by field_simp
+  linarith
+
 /-! ### Consistency with the homogeneous case
 Flat FRW, `ds² = −dt² + a(t)² dx²`, comoving observers `u = −dt`. The non-zero connection
 coefficients are `Γ^t_xx = a ȧ`, `Γ^x_tx = ȧ/a` (computed by hand, not in Lean), so
@@ -269,4 +338,6 @@ end BGV
 #print axioms BGV.bgv_timelike_integral
 #print axioms BGV.bgv_null_incomplete
 #print axioms BGV.bgv_timelike_incomplete
+#print axioms BGV.bgv_null_incomplete_avg
+#print axioms BGV.bgv_timelike_incomplete_avg
 #print axioms BGV.frw_reduction

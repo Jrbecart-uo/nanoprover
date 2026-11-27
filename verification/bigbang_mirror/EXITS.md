@@ -84,7 +84,8 @@ Exit 1 needs ρ + P < 0. How much, and for how long?
   semiclassical gravity is under control, per arXiv:2012.11569).
 - **Prior work.** The SNEC version is already in the literature, done properly with smearing:
   Moghtaderi, Hull, Quintin, Geshnizjani, "How Much NEC Breaking Can the Universe Endure?" (arXiv:2503.19955),
-  who find αt_b² ≲ 1/8 for H = αt, the same 1/8. I read that paper only through a summary. Rubakov (arXiv:1401.4024)
+  who find x_b ≡ αt_b²/2 ≲ 2πB, "or equivalently, αt_b² ≲ 1/8" for B = 1/32π (checked against its TeX source).
+  For H = αt our `duration_bound_snec` gives αt_b² ≤ 4πB, the same expression. Rubakov (arXiv:1401.4024)
   gives the differential form and the conclusion that a bounce is "almost impossible" for k ≤ 0 under the null energy
   condition. I found no paper using the Ford–Roman-type scaling for a bounce duration, in one search.
 - **A test for bounce-only models.** Cyclic and ekpyrotic models predict no observable primordial gravitational
