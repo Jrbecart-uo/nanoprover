@@ -49,3 +49,11 @@ closed form: S_rad/S_bound = 0.1933 * g^(1/4) * sqrt(t_p/t)
   r=  1e-05: T_reh=7.47e+14 GeV, N* = 59.30 e-folds;  N_total needed for |Omega_K| =  0.044: 60.87  0.004: 62.06  0.001: 62.76  0.0001: 63.91
    extra e-folds beyond N* that still leave |Omega_K| >= eps:  0.044: 1.56, 0.004: 2.76, 0.001: 3.45, 0.0001: 4.61
    after 10 extra e-folds |Omega_K| = 2.1e-09; after 20: 4.2e-18
+
+== Flat exit: duration of a bounce if negative energy is limited (Bounce.lean) ==
+   Planck units. QI scaling: rho+P >= -K/tau^4 with K = 1/(64 pi^2) per massless scalar (Fewster-Roman, Gaussian sampling)  =>  tau^3 <= 4 pi K / H
+   SNEC scaling: rho+P >= -B/(G tau^2)  =>  tau <= 4 pi B / H
+  r= 0.036: H = 3.85e-06/t_p (Hubble time 2.60e+05 t_p);  QI-limited duration:  1 fields:   17.3 t_p  100 fields:   80.2 t_p  10000 fields:  372.4 t_p;  SNEC-limited (B=1/32pi): 3.24e+04 t_p = 0.125 Hubble times
+  r= 0.010: H = 2.03e-06/t_p (Hubble time 4.92e+05 t_p);  QI-limited duration:  1 fields:   21.4 t_p  100 fields:   99.3 t_p  10000 fields:  461.0 t_p;  SNEC-limited (B=1/32pi): 6.16e+04 t_p = 0.125 Hubble times
+  r= 0.001: H = 6.42e-07/t_p (Hubble time 1.56e+06 t_p);  QI-limited duration:  1 fields:   31.4 t_p  100 fields:  145.8 t_p  10000 fields:  676.7 t_p;  SNEC-limited (B=1/32pi): 1.95e+05 t_p = 0.125 Hubble times
+   budget: integral of (rho+P) dt needed = H/(4 pi) in Planck units, e.g. 1.62e-07 for r=0.01

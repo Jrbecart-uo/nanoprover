@@ -93,3 +93,17 @@ for r in (0.036, 0.01, 0.001, 1e-5):
 print("   extra e-folds beyond N* that still leave |Omega_K| >= eps:  " +
       ", ".join(f"{eps:g}: {0.5*math.log(1/eps):.2f}" for eps in (0.044, 0.004, 1e-3, 1e-4)))
 print("   after 10 extra e-folds |Omega_K| = %.1e; after 20: %.1e" % (math.exp(-20), math.exp(-40)))
+
+print("\n== Flat exit: duration of a bounce if negative energy is limited (Bounce.lean) ==")
+print("   Planck units. QI scaling: rho+P >= -K/tau^4 with K = 1/(64 pi^2) per massless scalar (Fewster-Roman, Gaussian sampling)  =>  tau^3 <= 4 pi K / H")
+print("   SNEC scaling: rho+P >= -B/(G tau^2)  =>  tau <= 4 pi B / H")
+K1 = 1 / (64 * math.pi**2)
+for r in (0.036, 0.01, 0.001):
+    S = 16 / (r * As); Hp = math.sqrt(math.pi / S)          # H in units of 1/t_p
+    line = f"  r={r:6.3f}: H = {Hp:8.2e}/t_p (Hubble time {1/Hp:8.2e} t_p);  QI-limited duration:"
+    for nf in (1, 100, 10000):
+        tau = (4 * math.pi * K1 * nf / Hp) ** (1 / 3)
+        line += f"  {nf} fields: {tau:6.1f} t_p"
+    line += f";  SNEC-limited (B=1/32pi): {4 * math.pi / (32 * math.pi) / Hp:8.2e} t_p = {1/8:.3f} Hubble times"
+    print(line)
+print("   budget: integral of (rho+P) dt needed = H/(4 pi) in Planck units, e.g. %.2e for r=0.01" % (math.sqrt(math.pi * 0.01 * As / 16) / (4 * math.pi)))

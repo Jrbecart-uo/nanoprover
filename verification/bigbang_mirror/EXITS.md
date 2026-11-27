@@ -1,6 +1,6 @@
 # If the universe had no beginning, what must be true instead?
 
-2026-11-27. `Exits.lean` (10 theorems) and `Curvature.lean` (6 theorems): PASS under the REPL, every theorem prints
+2026-11-27. `Exits.lean` (10 theorems), `Curvature.lean` (6) and `Bounce.lean` (5): PASS under the REPL, every theorem prints
 `[propext, Classical.choice, Quot.sound]`; no `sorry`, no `native_decide`.
 Scope: homogeneous (FRW) universes obeying general relativity. Known physics; the contribution is the kernel check
 and the packaging as one classification. Not expert-reviewed.
@@ -14,7 +14,7 @@ A homogeneous universe that is expanding today and has no beginning must take on
 | Exit | What it requires | Kernel-checked | Does anything rule it out? |
 |---|---|---|---|
 | 1. Flat or open universe | **ρ + P < 0 at some past time**: the null energy condition fails (a bounce, an "emergent" start, or phantom matter) | `exits`, from `no_beginning_needs_Hdot_pos` | No known ordinary matter does this stably. No observation tests it directly. |
-| 2. Closed universe | Positive spatial curvature, **and ρ + 3P ≤ 0 at the bounce**: the matter there must be accelerating, like vacuum energy | `closed_bounce_complete`, `closed_bounce_friedmann`, `closed_bounce_hubble_dot`, `closed_bounce_nec`, `bounce_needs_sec_violation` | Curvature is measured as consistent with zero to about ±0.002 (Planck 2018 with BAO; from memory, not re-read). A slightly closed universe is allowed. |
+| 2. Closed universe | Positive spatial curvature, **and ρ + 3P ≤ 0 at the bounce**: the matter there must be accelerating, like vacuum energy | `closed_bounce_complete`, `closed_bounce_friedmann`, `closed_bounce_hubble_dot`, `closed_bounce_nec`, `bounce_needs_sec_violation` | Needs Ω_K < 0. Measured: +0.0007 ± 0.0019 (Planck 2018 with lensing and BAO), +0.0023 ± 0.0011 (DESI DR2 with CMB). Not excluded, but the newest value leans to the open side. |
 | 3. Outside the theorem | Not homogeneous, or general relativity fails (quantum gravity), or the "edge" is not a real end | not addressed here | Unknown. |
 
 Supporting results:
@@ -53,9 +53,42 @@ Reading:
 - This is the same narrow window as the "just enough inflation" large-scale cutoff tested against Planck data in the
   separate cosmology notes (github.com/Jrbecart-uo/cosmology, section 9: allowed, not needed, under 1σ).
   The two signatures would have to appear together.
+- **What the data say now** (sources verified): the closed exit needs Ω_K < 0. Planck 2018 alone prefers it
+  (−0.044 +0.018/−0.015 for TT,TE,EE+lowE; −0.0106 ± 0.0065 with lensing), but with BAO it is +0.0007 ± 0.0019
+  (arXiv:1807.06209), and DESI DR2 with CMB gives +0.0023 ± 0.0011 (arXiv:2503.14738). A closed universe with
+  |Ω_K| ≥ 10⁻³ is about 3σ away from that last value. So the observable window of the closed exit is mostly closed
+  already; the unobservable part (longer inflation) is untouched.
+- Future reach: a forecast floor near |Ω_K| ~ 10⁻⁴ (Leonard–Bull–Allison, arXiv:1604.01410; read as a summary only).
 - Known in outline: curvature is diluted as e^{−2N}. The exact bounce formula and the detectability criterion are
-  elementary. The current limit (±0.002, Planck 2018 with BAO) and the 10⁻³–10⁻⁴ future targets are quoted from
-  memory and were not re-checked.
+  elementary.
+
+## The flat exit: what a bounce costs (`Bounce.lean`, `bb_numbers.txt`)
+Exit 1 needs ρ + P < 0. How much, and for how long?
+- **The budget, exact** (`nec_budget`, `bounce_budget`): in flat space ∫(ρ+P) dt = −ΔH/4πG. Turning a universe that
+  is not expanding into one expanding at rate H costs an integrated violation of at least H/4πG.
+  In Planck units that is 1.6×10⁻⁷ for an inflation scale with r = 0.01.
+- **If negative energy is limited, the bounce must be brief.** Two published limits, used here as *hypotheses* on
+  ρ + P during the bounce:
+  - Quantum-inequality scaling, ρ + P ≥ −K/τ⁴ over a duration τ: then τ³ ≤ 4πGK/H (`duration_bound_qi`).
+    With K = 1/64π² per massless scalar field (Fewster–Roman, gr-qc/0209036, Gaussian sampling), τ ≲ 17–31 Planck
+    times for one field and r between 0.036 and 0.001; about 80–150 Planck times for 100 fields.
+  - Smeared null energy condition, ρ + P ≥ −B/(Gτ²): then τ ≤ 4πB/H (`duration_bound_snec`), i.e. at most 1/8 of a
+    Hubble time for B = 1/32π.
+- **Reading.** Under the quantum-inequality scaling a bounce into an inflation-scale universe lasts tens of Planck
+  times, where general relativity itself is not trustworthy. So for ordinary quantum fields exit 1 collapses into
+  exit 3 (quantum gravity). It stays a separate exit only for exotic classical fields that evade such limits.
+- **Caveats.** The real quantum inequalities bound *sampled averages* of free fields along timelike curves, in flat
+  or weakly curved space; there is no such bound along null geodesics. Using them as pointwise limits during a
+  bounce is a heuristic, and the smeared condition is a conjecture with B undetermined ("order one"; B ≪ 1 when
+  semiclassical gravity is under control, per arXiv:2012.11569).
+- **Prior work.** The SNEC version is already in the literature, done properly with smearing:
+  Moghtaderi, Hull, Quintin, Geshnizjani, "How Much NEC Breaking Can the Universe Endure?" (arXiv:2503.19955),
+  who find αt_b² ≲ 1/8 for H = αt, the same 1/8. I read that paper only through a summary. Rubakov (arXiv:1401.4024)
+  gives the differential form and the conclusion that a bounce is "almost impossible" for k ≤ 0 under the null energy
+  condition. I found no paper using the Ford–Roman-type scaling for a bounce duration, in one search.
+- **A test for bounce-only models.** Cyclic and ekpyrotic models predict no observable primordial gravitational
+  waves: a detection "would ... definitively rule out the cyclic model" (Boyle–Steinhardt–Turok, hep-th/0307170).
+  LiteBIRD aims at δr < 0.001 (arXiv:2202.02773). A bounce followed by ordinary inflation is not tested by this.
 
 ## What this says about the mystery
 - **The beginning is not optional under ordinary assumptions.** Within homogeneous general relativity, with flat or
