@@ -19,7 +19,7 @@ Sections read in full: 2.1, 3.3 (Raychaudhuri part), 4.2–4.4, 5.1 (start), 5.3
 | (3.25c–f) | Raychaudhuri in (ϱ, q̄): Θ′ + Θ²/2 + σσ = 0 ⇔ ϱ″ + (ϱ/8)(∂q̄)² = 0 | `eq3_25f` |
 | (3.26a) | ∂_v log ∂_uϱ = −(v/8)(∂_v q̄)² | `eq3_26a` |
 | (5.21c) | clock ≥ (1−ε)√(A/4π), discrete Cauchy–Schwarz form | `eq5_21c_discrete` |
-| (5.55a) | logarithmic slope of (1/ℓ)∫Z equals ū/(ℓ−ū) | `eq5_55a` |
+| (5.57a) | logarithmic slope of (1/ℓ)∫Z equals ū/(ℓ−ū) | `eq5_57a` |
 | (5.59) | log(ℓ/ℓ₀) = ½ log s + log((ℓ/r_h) ℓ_P/(√π ℓ₀)) with s = πr_h²/ℓ_P² | `eq5_59` |
 | (5.60) | u = u²/ℓ + ∫_u^ℓ (u/t)² dt | `eq5_60` |
 | (5.61) | q = x²(2−q) ⇒ q = 2x²/(1+x²), q/(2(1−q)) = x²/(1−x²) | `eq5_61` |

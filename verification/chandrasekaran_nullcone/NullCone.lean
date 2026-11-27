@@ -75,9 +75,9 @@ theorem eq5_21c_discrete {n : ℕ} (ρ : Fin n → ℝ) (hpos : 0 < ∑ i, ρ i)
 
 /-! ### Section 5.3 bookkeeping -/
 
-/-- Eq. (5.55a): from `∫₀^ℓ Z = Z (ℓ − ū)` (5.54), the logarithmic slope of `(1/ℓ)∫Z` is
+/-- Eq. (5.57a): from `∫₀^ℓ Z = Z (ℓ − ū)` (5.56), the logarithmic slope of `(1/ℓ)∫Z` is
 `ℓ (Z/∫Z − 1/ℓ) = ū/(ℓ − ū)`. -/
-theorem eq5_55a (Z ℓ ubar : ℝ) (hZ : Z ≠ 0) (hℓ : ℓ ≠ 0) (h : ℓ - ubar ≠ 0) :
+theorem eq5_57a (Z ℓ ubar : ℝ) (hZ : Z ≠ 0) (hℓ : ℓ ≠ 0) (h : ℓ - ubar ≠ 0) :
     ℓ * (Z / (Z * (ℓ - ubar)) - 1 / ℓ) = ubar / (ℓ - ubar) := by
   field_simp; ring
 
@@ -161,7 +161,7 @@ end NullCone
 #print axioms NullCone.eq3_25f
 #print axioms NullCone.eq3_26a
 #print axioms NullCone.eq5_21c_discrete
-#print axioms NullCone.eq5_55a
+#print axioms NullCone.eq5_57a
 #print axioms NullCone.eq5_59
 #print axioms NullCone.eq5_60
 #print axioms NullCone.eq5_61

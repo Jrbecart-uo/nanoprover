@@ -1,0 +1,167 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newcommand{\lp}{\ell_p}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{White horizon noise: a patch-wise ``capacity = entropy'' rule\\ and its null prediction for interferometers}
+\author{Jean-Roch B\'ecart, using Claude Fable 5.2\thanks{Draft of 27 November 2026. Not peer reviewed.
+All algebraic steps marked [L] are checked by the Lean 4 kernel (Mathlib) in the accompanying file \texttt{LCE.lean}.}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Verlinde and Zurek have argued that the modular Hamiltonian $K$ of a causal diamond fluctuates with
+$\Var K=\langle K\rangle=A/4G$ and that this produces arm-length fluctuations $\delta L^2\sim \lp L$ in an
+interferometer, with long-range angular correlations. We examine the opposite, local, hypothesis: the same relation
+holds for every bundle of null generators of the horizon. We show that for free fields this is not an extra
+postulate: it follows from the ultralocality of the null-plane vacuum together with the equality of capacity of
+entanglement and entropy in $1{+}1$ conformal field theory, up to the usual cutoff on the number of generators.
+With a linear area--length dictionary, which we obtain at first order from the affine clock of a recent
+null-cone quantization, a beam of cross-section $a$ at distance $L$ then sees $\delta L=\lp L/\sqrt a$, a strain
+$\lp/\sqrt a$ independent of $L$. This is 13 to 14 orders of magnitude below current and planned interferometers,
+and we show that no diffraction-limited probe can do better than a strain noise $\lp\sqrt{2/c\lambda}$.
+The hypothesis is therefore falsifiable in one direction only: a detection at the Verlinde--Zurek level would
+refute it. The result is a conjecture with a list of what it survives, not a discovery.
+\end{abstract}
+
+\section{Assumptions}
+We keep the assumptions explicit, since nothing below tests them.
+\begin{itemize}
+\item[F1--F4] Unitary quantum mechanics; general relativity at tested scales; a finite entropy $A/4\lp^2$ for a
+region bounded by area $A$ ($\lp^2=G\hbar/c^3$); locality and causality at low energy.
+\item[F5] Gravity as horizon thermodynamics, $\delta Q=T\,dS$ on local Rindler horizons \cite{Jacobson}.
+The algebraic core of that derivation, that a symmetric tensor vanishing on all null vectors is a multiple of the
+metric, is checked [L].
+\item[F5$'$] The area operator is the modular Hamiltonian, $\hat A=4\lp^2K$ \cite{JLMS}. At the semiclassical level
+this is the integrated Raychaudhuri equation, $[A(\infty)-A(\Lambda)]/4G=2\pi\int(\lambda-\Lambda)\langle T_{kk}\rangle
+\,d\lambda\,d^2y$, generator by generator \cite{Wall}. We use it as an operator relation.
+\item[H6] For every bundle $a$ of horizon generators, $\Var K_a=\langle K_a\rangle=a/4\lp^2$.
+\item[A7] A fractional area fluctuation of a patch at distance $L$ is a path-length fluctuation
+$\delta L/L=\tfrac12\,\delta A_a/A_a$ for a probe sampling that patch.
+\item[A8] The screen of a measurement of size $L$ decorrelates once per light-crossing time $L/c$. Only the
+comparison with noise spectra uses A8.
+\end{itemize}
+
+\section{Where H6 comes from}
+\paragraph{Independence.} On a null plane the modular Hamiltonian of the region beyond an arbitrary cut
+$\gamma(y)$ is $K_\gamma=2\pi\int d^{d-2}y\int_{\gamma(y)}^\infty d\lambda\,(\lambda-\gamma(y))\,T_{\lambda\lambda}$,
+with no terms mixing different null rays \cite{CTT}. For free scalars, spinors, photons and linearised gravitons the
+horizon algebra is a tensor product over generators and the vacuum factorises \cite{Wall}. More generally, in any
+conformal field theory the stress-tensor two-point function \cite{OsbornPetkou} contracted with a null vector $k$ is
+\begin{equation}
+k^\mu k^\nu k^\rho k^\sigma\langle T_{\mu\nu}(x)T_{\rho\sigma}(0)\rangle
+=\frac{C_T}{x^{2d}}\,\frac{4\,(k\!\cdot\!x)^4}{x^4},
+\end{equation}
+which vanishes when $k\cdot x=0$ and $x^2\neq0$ [L]. Two points of one null plane on different generators are
+separated by $x=ck+y$ with $y$ transverse, so $k\cdot x=0$ and $x^2=y^2$ [L]. Since $\Var K$ is a two-point
+quantity, $\Cov(K_a,K_b)=0$ for disjoint bundles, up to contact terms. Conversely, if variance equals mean on
+$a$, $b$ and $a\cup b$, the covariance must vanish [L]: H6 leaves no room for long-range correlations.
+
+\paragraph{Variance = mean.} Each generator of a free field carries a chiral $1{+}1$ conformal field theory \cite{Wall}.
+For an interval in such a theory, $\log\operatorname{Tr}\rho^n=-(c/6)(n-1/n)\log(\ell/\epsilon)$, so that
+$\langle K\rangle=-\partial_n\log\operatorname{Tr}\rho^n|_1$ and $\Var K=\partial_n^2\log\operatorname{Tr}\rho^n|_1$ are both
+$(c/3)\log(\ell/\epsilon)$ [L] \cite{deBoer}. A two-level cell with variance equal to entropy also exists [L]
+(modular gap $1.838$, entropy $0.400$ nat).
+
+\paragraph{What remains assumed.} The number of generators per unit area is infinite in field theory. H6 cuts it off
+so that the entropy is $a/4\lp^2$. For interacting fields ultralocality is not established \cite{Wall}; only the
+two-point statement above is general. The ratio of capacity to entropy is not universal either: it equals $c/a$ in
+Gauss--Bonnet gravity \cite{deBoer}, and $1.7$--$2.0$ in the lattice model below. A ratio $\kappa$ multiplies
+$\delta L$ by $\sqrt\kappa$ [L].
+
+\paragraph{A counter-test.} Patches cut at equal time do not obey H6. For free lattice Dirac fermions and a
+half-space region, we computed the covariance of the modular Hamiltonian restricted to strips of the entangling
+line. Totals are extensive, but a strip of width $w$ has $\Var K\approx0.45\,w+7$, the constant coming from the two
+side cuts, and adjacent strips are anticorrelated. On a null plane there is no exchange across the cut. H6 is a
+statement about null generators.
+
+\section{Consequences}
+With $S_a=a/4\lp^2$, H6 and A7 give [L]
+\begin{equation}
+\delta L=\frac{L}{2}\,\frac{\sqrt{S_a}}{S_a}=\frac{\lp L}{\sqrt a},\qquad \frac{\delta L}{L}=\frac{\lp}{\sqrt a}.
+\end{equation}
+The whole sphere, $a=4\pi L^2$, moves by $\lp/2\sqrt\pi\simeq0.28\,\lp$ for any $L$ [L]. Two interferometer arms add in
+quadrature [L]. A probe of wavelength $\lambda$ from distance $L$ samples at least the Fresnel area $\lambda L$, so
+$\delta L=\lp\sqrt{L/\lambda}$, and $\delta L=\lambda$ exactly when $\lambda^3=\lp^2L$ [L]. This is the
+Ng--van Dam length \cite{NgVanDam}, here a crossover wavelength rather than the jitter of every probe.
+
+\paragraph{The dictionary.} In the null-cone quantization of \cite{Chandrasekaran} the clock along generator $y$ is
+$u_*(y)=\varrho_S(y)\int e^{\Xi_y(v)}dv$, where $\varrho_S^2$ is the area per unit solid angle and $\Xi_y\ge0$ is
+quadratic in the shear; the measured clock is $\bar u_*=\int\varrho_Su_*/\int\varrho_S$. Without shear, and for
+$\varrho_S=b(1+\varepsilon x)$ with patch means $m_1=\langle x\rangle$, $m_2=\langle x^2\rangle$,
+\begin{equation}
+\frac{\bar u_*}{b}-1=\frac12\Big(\frac{A_a}{A_a^{(0)}}-1\Big)
++\frac{\varepsilon^2\,(m_2/2-m_1^2-\varepsilon m_1m_2/2)}{1+\varepsilon m_1}\qquad\text{[L]},
+\end{equation}
+which is A7 at first order. In the same framework $dA/8\pi G$ is conjugate to the relative boost angle $\gamma$
+point by point, so $\Delta A\,\Delta\gamma\ge4\pi\lp^2$; H6 gives $\Delta A_a=2\lp\sqrt a$ and hence
+$\Delta\gamma_a\ge\pi/\sqrt{S_a}$ [L]. That framework permits H6 but does not derive it: the widths of its Gaussian
+state are chosen.
+
+\section{Comparison with the Verlinde--Zurek proposal}
+Verlinde and Zurek \cite{VZ} obtain $\delta L^2=\lp L/4\pi$ (with $\lp^2=8\pi G$). Two things differ.
+First, their chain is quadratic, $\delta L^2/L^2\sim\Delta K/K\sim1/\sqrt S$, whereas A7 is linear,
+$\delta L/L\sim1/\sqrt S$. Read through A7, their size would need $\Var K=S^{3/2}/\sqrt\pi$ [L]. Second, they place
+the power in low multipoles, $\propto1/(\ell^2+\ell+1)$; H6 is white. A total of the Verlinde--Zurek size built from
+independent blocks would give a beam $\delta L^2=\lp L^3/a$ [L], a strain noise of $2\times10^{-18}/\sqrt{\rm Hz}$ in
+the Holometer against a published limit of $1.2\times10^{-22}$ \cite{Holometer}. An effect of that size therefore
+requires both the quadratic dictionary and long-range correlations.
+
+\section{Against instruments}
+Under A8 the one-sided strain spectrum is flat below $c/L$ at $2(\delta L/L)^2L/c$.
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Instrument & $a$ [m$^2$] & $\delta L$ [m] & strain noise [Hz$^{-1/2}$] & reference level [Hz$^{-1/2}$]\\
+\midrule
+LIGO, 4 km & $1.2\times10^{-2}$ & $6\times10^{-31}$ & $8\times10^{-37}$ & $5.0\times10^{-24}$ (O3, 100 Hz)\\
+Holometer, 39 m & $5\times10^{-5}$ & $9\times10^{-32}$ & $1\times10^{-36}$ & $1.2\times10^{-22}$ (limit)\\
+GQuEST, 5 m & $2.8\times10^{-5}$ & $2\times10^{-32}$ & $6\times10^{-37}$ & $5.8\times10^{-23}$ (design signal)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The Holometer beam radius is not verified. Because $a\ge\lambda L$, the strain spectrum of any photon probe is
+bounded by $2\lp^2/c\lambda$ whatever the arm length [L]: $10^{-36}/\sqrt{\rm Hz}$ in the optical,
+$10^{-34}$ for X-rays. For matter waves the bound is $\lp\sqrt{2m/h}$, at most $6\times10^{-30}$ for the heaviest
+molecules interfered so far. The phase jitter per pass, $2\pi\lp\sqrt L/\lambda^{3/2}$, reaches one radian over a
+metre only for $\lambda\approx2\times10^{-23}$ m: a photon of $6\times10^{16}$ eV or a $30\,\mu$g object at 1 mm/s.
+For photons from 1 Gpc the crossover is at 0.6 GeV, but the arrival-time jitter is $3\times10^{-22}$ s and the
+tilt $\lp/\lambda\sim10^{-17}$ rad, which particle-tracking telescopes cannot see.
+
+\section{Verdict and limits}
+\begin{itemize}
+\item The rule survives every existing constraint by 12 to 15 orders of magnitude, because it predicts almost nothing.
+\item It is refutable in one direction: it predicts a null result for GQuEST-class experiments \cite{GQuEST,Li}. A null
+result would not single it out, since classical general relativity predicts the same.
+\item No existing or proposed experiment comes within ten orders of magnitude of a positive test.
+\item Weakest links, in order: the cutoff on the number of generators and the step from free to interacting fields;
+the operator reading of F5$'$; A7 beyond first order; A8.
+\item Novelty is low. The ingredients are known. We have not found a prior statement of the white transverse spectrum
+of area fluctuations, of $\delta L=\lp L/\sqrt a$, or of the Fresnel reading of $(\lp^2L)^{1/3}$, in two brief
+searches; this is not evidence that none exists. The closest related work we found is \cite{CHZ,CKS}.
+\item This is not a unified theory. It says nothing about the Standard Model.
+\end{itemize}
+
+\begin{thebibliography}{99}\small
+\bibitem{Jacobson} T. Jacobson, Phys. Rev. Lett. 75 (1995) 1260, arXiv:gr-qc/9504004.
+\bibitem{JLMS} D. Jafferis, A. Lewkowycz, J. Maldacena, S. J. Suh, arXiv:1512.06431.
+\bibitem{Wall} A. C. Wall, arXiv:1105.3445.
+\bibitem{CTT} H. Casini, E. Teste, G. Torroba, arXiv:1703.10656.
+\bibitem{OsbornPetkou} H. Osborn, A. Petkou, arXiv:hep-th/9307010.
+\bibitem{deBoer} J. de Boer, J. J\"arvel\"a, E. Keski-Vakkuri, arXiv:1807.07357.
+\bibitem{NgVanDam} Y. J. Ng, H. van Dam, arXiv:gr-qc/9906003.
+\bibitem{Chandrasekaran} V. Chandrasekaran, arXiv:2611.34924.
+\bibitem{VZ} E. Verlinde, K. Zurek, arXiv:1902.08207; arXiv:1911.02018.
+\bibitem{Holometer} A. Chou et al. (Holometer), arXiv:1512.01216.
+\bibitem{GQuEST} S. Vermeulen et al. (GQuEST), arXiv:2404.07524.
+\bibitem{Li} D. Li, V. Lee, Y. Chen, K. Zurek, arXiv:2209.07543.
+\bibitem{CHZ} L. Ciambelli, T. He, K. Zurek, arXiv:2504.12282.
+\bibitem{CKS} D. Carney, M. Karydas, A. Sivaramakrishnan, arXiv:2409.03894.
+\end{thebibliography}
+\end{document}
