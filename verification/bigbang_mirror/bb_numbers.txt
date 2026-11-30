@@ -57,3 +57,16 @@ closed form: S_rad/S_bound = 0.1933 * g^(1/4) * sqrt(t_p/t)
   r= 0.010: H = 2.03e-06/t_p (Hubble time 4.92e+05 t_p);  QI-limited duration:  1 fields:   21.4 t_p  100 fields:   99.3 t_p  10000 fields:  461.0 t_p;  SNEC-limited (B=1/32pi): 6.16e+04 t_p = 0.125 Hubble times
   r= 0.001: H = 6.42e-07/t_p (Hubble time 1.56e+06 t_p);  QI-limited duration:  1 fields:   31.4 t_p  100 fields:  145.8 t_p  10000 fields:  676.7 t_p;  SNEC-limited (B=1/32pi): 1.95e+05 t_p = 0.125 Hubble times
    budget: integral of (rho+P) dt needed = H/(4 pi) in Planck units, e.g. 1.62e-07 for r=0.01
+
+== Quantum door: how the two wave functions weight the length of inflation (Quantum.lean) ==
+   exponent 2S = pi/(G H^2) = de Sitter entropy S_dS at the start of inflation; no-boundary weight e^{+S_dS}, tunnelling e^{-S_dS}
+  quadratic           : S_dS(N=61) = 5.621e+10;  change per extra e-fold = -9.065e+08
+      no-boundary weight of inflation long enough for |Omega_K| < 0.004 (today's limit)  relative to the minimum: e^(-2.43e+09) = 10^(-1.06e+09);  with volume weighting e^(3N): 10^(-1.06e+09)
+      no-boundary weight of inflation long enough for |Omega_K| < 1e-4 (floor)           relative to the minimum: e^(-3.95e+09) = 10^(-1.72e+09);  with volume weighting e^(3N): 10^(-1.72e+09)
+      tunnelling weight of inflation short enough to leave |Omega_K| > 1e-4, relative to N = 1e4: 10^(-2.25e+10)
+      volume weighting (3 per e-fold) overtakes the no-boundary slope only beyond N ~ 1.5e+06 e-folds
+  Starobinsky plateau : S_dS(N=61) = 2.285e+12;  change per extra e-fold = -9.172e+08
+      no-boundary weight of inflation long enough for |Omega_K| < 0.004 (today's limit)  relative to the minimum: e^(-2.46e+09) = 10^(-1.07e+09);  with volume weighting e^(3N): 10^(-1.07e+09)
+      no-boundary weight of inflation long enough for |Omega_K| < 1e-4 (floor)           relative to the minimum: e^(-3.99e+09) = 10^(-1.73e+09);  with volume weighting e^(3N): 10^(-1.73e+09)
+      tunnelling weight of inflation short enough to leave |Omega_K| > 1e-4, relative to N = 1e4: 10^(-2.24e+10)
+      volume weighting (3 per e-fold) overtakes the no-boundary slope only beyond N ~ 1.5e+06 e-folds

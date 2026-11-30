@@ -107,3 +107,27 @@ for r in (0.036, 0.01, 0.001):
     line += f";  SNEC-limited (B=1/32pi): {4 * math.pi / (32 * math.pi) / Hp:8.2e} t_p = {1/8:.3f} Hubble times"
     print(line)
 print("   budget: integral of (rho+P) dt needed = H/(4 pi) in Planck units, e.g. %.2e for r=0.01" % (math.sqrt(math.pi * 0.01 * As / 16) / (4 * math.pi)))
+
+print("\n== Quantum door: how the two wave functions weight the length of inflation (Quantum.lean) ==")
+print("   exponent 2S = pi/(G H^2) = de Sitter entropy S_dS at the start of inflation; no-boundary weight e^{+S_dS}, tunnelling e^{-S_dS}")
+Nc = 60.0   # e-folds at which the CMB scale left the horizon (convention)
+def S_quad(N):  return 2 * Nc**2 / (As * N)                       # V = m^2 phi^2 / 2, normalised to A_s at Nc
+def S_star(N):                                                     # Starobinsky plateau, V = V0 (1 - 3/(4N))^2
+    Sc = 4 * Nc**2 / (3 * As)
+    return Sc * (1 - 3 / (4 * Nc))**2 / (1 - 3 / (4 * N))**2
+for name, Sf in (("quadratic", S_quad), ("Starobinsky plateau", S_star)):
+    N0 = 61.0
+    dS = Sf(N0 + 1) - Sf(N0)
+    print(f"  {name:20s}: S_dS(N=61) = {Sf(N0):.3e};  change per extra e-fold = {dS:.3e}")
+    for extra, lab in ((2.76, "|Omega_K| < 0.004 (today's limit)"), (4.61, "|Omega_K| < 1e-4 (floor)")):
+        d = Sf(N0 + extra) - Sf(N0)
+        print(f"      no-boundary weight of inflation long enough for {lab:34s} relative to the minimum: e^({d:.2e}) = 10^({d / math.log(10):.2e});"
+              f"  with volume weighting e^(3N): 10^({(d + 3 * extra) / math.log(10):.2e})")
+    # tunnelling: weight of staying within the detectable window relative to very long inflation
+    Nbig = 1e4
+    d = -(Sf(N0 + 4.61) - Sf(Nbig))
+    print(f"      tunnelling weight of inflation short enough to leave |Omega_K| > 1e-4, relative to N = 1e4: 10^({d / math.log(10):.2e})")
+    # where volume weighting would win: |dS/dN| < 3
+    N = N0
+    while abs(Sf(N + 1) - Sf(N)) > 3 and N < 1e12: N *= 1.5
+    print(f"      volume weighting (3 per e-fold) overtakes the no-boundary slope only beyond N ~ {N:.1e} e-folds")
