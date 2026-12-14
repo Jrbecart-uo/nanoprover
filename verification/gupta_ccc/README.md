@@ -56,3 +56,39 @@ A pass below means "this step follows from the stated assumptions", nothing more
   follow from first-order Hubble-law matching, which gives only `H0 = Hx + Ht`.
 - Everything observational: Pantheon+/BAO/CMB fits, rotation-curve fits, DESI `f_DE(0.5) = 1.17` (this needs the model's
   `f(z)` and `z_x(z)` maps, which the paper does not give).
+
+## SPARC test of the CCC galaxy rule (all 175 galaxies), 2026-11-23
+`sparc_test.py` (run: `python3 -P sparc_test.py <dir with rotmod/ and SPARC_Lelli2016c.mrt> [deriv|shell]`;
+data from astroweb.case.edu/SPARC, kept outside git in `data/sparc/`). Output: `sparc_results.txt`.
+
+The rule is the paper's own (Eqs. 24–27, 34): spherical density ρ_o = dM/(4πR²dR). Baryons only where ρ ≥ ρ_t;
+beyond that, ρ_b = ρ_o²/ρ_t (equivalently ρ_o = √(ρ_t ρ_b)). M/L is fixed at 0.5 (disk) and 0.7 (bulge), as in the paper.
+The baseline is McGaugh's radial acceleration relation (RAR/MOND), with the same data, the same M/L and the
+same number of free parameters. The residual is log₁₀ of the enclosed-mass ratio (= log₁₀ V² ratio) at every point (3391 points).
+
+Sanity check: for NGC 6503 with ρ_t = 5.17e-24 g/cm³ the crossing comes out at R_t = 2.06 kpc (paper: 1.9 kpc).
+The paper's Fig. 6 curve itself is *not* reproducible from the stated rule. By that rule V_bX = V_obs inside R_t, but the
+figure appears to show V_bX ≈ V_b well below V_obs there (read off the plot).
+
+| | CCC (density scale ρ_t) | RAR (acceleration scale g†) | baryons only |
+|---|---|---|---|
+| one universal constant, baryons → observed, all 175 | **0.241 dex** (ρ_t = 3.4e-24 g/cm³) | **0.195 dex** (g† = 0.94e-10 m/s²) | 0.531 dex |
+| same, quality cut (Q<3, i≥30°, 153 galaxies) | 0.226 dex | 0.177 dex | 0.523 dex |
+| one universal constant, observed → baryons (paper's direction), all | 0.351 dex | 0.325 dex | — |
+| one constant per galaxy: median per-galaxy rms | 0.125 dex | 0.090 dex | — |
+| per-galaxy winner | CCC in 49/175 | RAR in 126/175 | — |
+| spread of the per-galaxy constant (quality cut) | 0.45 dex (10–90%: ×13) | 0.39 dex (×9) | — |
+| correlation of the constant with galaxy size R_eff (quality cut) | **−0.50** (ρ_t ∝ R_eff^−0.67) | +0.10 | — |
+
+Reading:
+- The rule does capture most of the mass discrepancy: residuals drop from 0.53 to 0.24 dex with *one* universal ρ_t.
+  The best global value, 3–4e-24 g/cm³, matches the paper's quoted 2–5e-24.
+- It is clearly worse than the RAR on the same data and with the same freedom: worse globally and in about 70% of individual galaxies.
+- The per-galaxy ρ_t spreads by ×13 (10–90%), not the "factor of about four" the paper quotes for its handful of galaxies.
+  It also tracks galaxy size, while g† does not. That is what you would expect if the true regularity is an
+  *acceleration* scale: at fixed acceleration, ρ ≈ g/(4πG R), so a density threshold has to shrink as size grows.
+  The paper's own remark that the turn-off acceleration ≈ a₀, and its proposed 1/size rescaling of ρ_t (Reticulum II),
+  point the same way. Multiplying ρ_t by R_eff only reduces the spread from 0.45 to 0.40 dex.
+- Caveats: the spherical approximation is applied to disks (as in the paper); there is no M/L or distance
+  marginalisation (this inflates the per-galaxy spread for *both* models); points are unweighted; shells with negative density are left
+  unmodified. Shell-mean densities instead of derivatives (`shell` mode) give the same numbers to ±0.01 dex.

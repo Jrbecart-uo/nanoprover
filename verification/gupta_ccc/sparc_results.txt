@@ -1,0 +1,39 @@
+density estimator: deriv
+galaxies: 175 (quality cut Q<3, Inc>=30: 153); points: 3391
+
+NGC6503 check: rho_o crosses rho_t at R = 2.06 kpc (paper: R_t = 1.9 kpc)
+   R= 2.28  Vobs= 110.0  Vb(SPARC)= 101.3  VbX(CCC)= 108.9
+   R= 5.31  Vobs= 117.0  Vb(SPARC)=  75.1  VbX(CCC)=  91.2
+   R= 9.86  Vobs= 116.0  Vb(SPARC)=  59.7  VbX(CCC)=  69.5
+   R=15.18  Vobs= 117.0  Vb(SPARC)=  51.8  VbX(CCC)=  57.0
+   R=19.71  Vobs= 115.0  Vb(SPARC)=  46.4  VbX(CCC)=  50.3
+
+===== ALL 175 =====
+  one UNIVERSAL constant for all galaxies (0 free parameters per galaxy):
+   forward  baryons->observed:  CCC rho_t=3.35e-24 g/cm3  rms=0.241 dex  bias=-0.035 | RAR g+=9.44e-11 m/s2  rms=0.195 dex  bias=-0.004
+   inverse  observed->baryons:  CCC rho_t=3.76e-24 g/cm3  rms=0.351 dex  bias=+0.094 | RAR g+=7.72e-11 m/s2  rms=0.325 dex  bias=+0.045
+   (null: baryons only, no CCC/MOND/DM: rms=0.531 dex, bias=+0.432)
+  one constant PER GALAXY (forward direction):
+   CCC best rho_t: median 3.76e-24 g/cm3, scatter 0.59 dex, 10-90% range x15;  median per-galaxy rms 0.125 dex
+   RAR best g+  : median 9.17e-11 m/s2,  scatter 0.49 dex, 10-90% range x13;  median per-galaxy rms 0.090 dex
+   per-galaxy: CCC fits better in 49/175 galaxies
+   corr(log Reff , log rho_t) = -0.40 (slope -0.71)   corr(log Reff , log g+) = +0.05
+   corr(log Rdisk, log rho_t) = -0.38 (slope -0.63)   corr(log Rdisk, log g+) = +0.10
+   corr(log Vflat, log rho_t) = +0.07 (slope +0.17)   corr(log Vflat, log g+) = +0.40
+   corr(log L    , log rho_t) = -0.20 (slope -0.10)   corr(log L    , log g+) = +0.19
+   scatter of log(rho_t * Reff) = 0.55 dex (vs 0.59 for rho_t)
+
+===== QUALITY CUT (153) =====
+  one UNIVERSAL constant for all galaxies (0 free parameters per galaxy):
+   forward  baryons->observed:  CCC rho_t=3.35e-24 g/cm3  rms=0.226 dex  bias=-0.038 | RAR g+=1.00e-10 m/s2  rms=0.177 dex  bias=-0.002
+   inverse  observed->baryons:  CCC rho_t=3.98e-24 g/cm3  rms=0.324 dex  bias=+0.084 | RAR g+=8.41e-11 m/s2  rms=0.292 dex  bias=+0.037
+   (null: baryons only, no CCC/MOND/DM: rms=0.523 dex, bias=+0.428)
+  one constant PER GALAXY (forward direction):
+   CCC best rho_t: median 3.98e-24 g/cm3, scatter 0.45 dex, 10-90% range x13;  median per-galaxy rms 0.120 dex
+   RAR best g+  : median 9.44e-11 m/s2,  scatter 0.39 dex, 10-90% range x9;  median per-galaxy rms 0.083 dex
+   per-galaxy: CCC fits better in 45/153 galaxies
+   corr(log Reff , log rho_t) = -0.50 (slope -0.67)   corr(log Reff , log g+) = +0.10
+   corr(log Rdisk, log rho_t) = -0.52 (slope -0.64)   corr(log Rdisk, log g+) = +0.12
+   corr(log Vflat, log rho_t) = -0.21 (slope -0.37)   corr(log Vflat, log g+) = +0.26
+   corr(log L    , log rho_t) = -0.33 (slope -0.13)   corr(log L    , log g+) = +0.20
+   scatter of log(rho_t * Reff) = 0.40 dex (vs 0.45 for rho_t)
